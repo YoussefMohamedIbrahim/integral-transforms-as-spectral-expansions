@@ -1,0 +1,241 @@
+\section{The Kontorovich--Lebedev transform and Problem D}\label{app:kl}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.7\textwidth]{wedge-absorbing}
+\caption{Problem D: the wedge of Problem C filled with an absorbing medium.}\label{fig:wedgeabs}
+\end{figure}
+Equation \eqref{eq:D} describes steady diffusion with absorption and screened potentials. It is also what the heat equation with zero initial temperature becomes after a Laplace transform in $t$, with $\mu^2=s/\kappa$. The length $1/\mu$ breaks the scale invariance that the Mellin transform needs. The Hankel transform does not fit either, because the data sit on rays, not on a circle.
+
+\subsection{Applying the recipe}
+\emph{Step 1: the operator.} In polar coordinates \eqref{eq:D} is $u_{rr}+\frac1ru_r+\frac1{r^2}u_{\theta\theta}-\mu^2u=0$. Multiply by $r^2$ and put $\rho=\mu r$. Since $r\partial_r=\rho\partial_\rho$,
+\[(\rho\partial_\rho)^2u-\rho^2u+u_{\theta\theta}=0,\qquad\text{that is}\qquad u_{\theta\theta}=\mathcal Au,\quad\mathcal A=-\Bigl(\rho\dx\rho\Bigr)^2+\rho^2 .\]
+Since $\mathcal Ay=\rho\bigl[-(\rho y')'+\rho y\bigr]$, the form \eqref{eq:SL} has $p=\rho$, $q=\rho$ and $w=1/\rho$ on $(0,\infty)$.
+
+\emph{Step 2: the two solutions.} $\mathcal Ay=\lambda y$ reads $\rho^2y''+\rho y'-(\rho^2-\lambda)y=0$. This is the modified Bessel equation (BF5) with $\nu^2=-\lambda$. Take $\Im\sq>0$ off the cut $\lambda\ge0$ and $\nu=-\ii\sq$, so that $\Re\nu=\Im\sq>0$.
+\begin{itemize}
+\item As $\rho\to\infty$, $\psi=K_\nu(\rho)$ decays exponentially (Q1).
+\item As $\rho\to0$, $\varphi=I_\nu(\rho)\approx(\rho/2)^\nu/\Gamma(\nu+1)$, and $|\rho^\nu|=\rho^{\Im\sq}\to0$. So $\varphi$ is square-integrable near $0$ with weight $1/\rho$.
+\end{itemize}
+
+\emph{Step 3: the Wronskian.} By \eqref{eq:WIK}, $W=-1/\rho$ and $pW=-1$. It never vanishes, so there are no eigenvalues, and
+\[G(\rho,\rho';\lambda)=I_\nu(\rho_<)K_\nu(\rho_>),\qquad\nu=-\ii\sq .\]
+
+\emph{Step 4: the jump.} Write $\lambda=\tau^2$, $\tau>0$. Above the cut $\sq=\tau$ and $\nu=-\ii\tau$. Below it $\sq=-\tau$ and $\nu=\ii\tau$. Since $K_{-\nu}=K_\nu$, only the $I$ factor changes. The definition \eqref{eq:IK} with $\nu=\ii\tau$ gives
+\[I_{-\ii\tau}-I_{\ii\tau}=\frac2\pi\sin(\ii\pi\tau)\,K_{\ii\tau}=\frac{2\ii}\pi\sinh(\pi\tau)\,K_{\ii\tau},\]
+because $\sin(\ii x)=\frac{\ee^{-x}-\ee^x}{2\ii}=\ii\sinh x$. Therefore
+\[G_+-G_-=\bigl[I_{-\ii\tau}(\rho_<)-I_{\ii\tau}(\rho_<)\bigr]K_{\ii\tau}(\rho_>)=\frac{2\ii}\pi\sinh(\pi\tau)\,K_{\ii\tau}(\rho)K_{\ii\tau}(\rho').\]
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.74\textwidth]{kl-planes}
+\caption{(a) The cut $\lambda=\tau^2\ge0$. The order of $I_\nu$ changes sign between the lips. (b) In the wedge solution, the poles of $1/\sinh(\tau\alpha)$ lie on the imaginary axis.}\label{fig:klplanes}
+\end{figure}
+
+\emph{Step 5: insert.} With $\mathrm d\lambda=2\tau\dd\tau$ and $w(\rho')=1/\rho'$ in \eqref{eq:general},
+\[f(\rho)=\frac1{2\pi\ii}\int_0^\infty\frac{2\ii}\pi\sinh(\pi\tau)K_{\ii\tau}(\rho)\Bigl[\int_0^\infty f(\rho')K_{\ii\tau}(\rho')\frac{\mathrm d\rho'}{\rho'}\Bigr]2\tau\dd\tau .\]
+The constant is $\frac1{2\pi\ii}\cdot\frac{2\ii}\pi\cdot2=\frac2{\pi^2}$.
+\begin{keybox}{Kontorovich--Lebedev transform}
+\begin{equation}\label{eq:KL}
+F(\tau)=\int_0^\infty f(\rho)K_{\ii\tau}(\rho)\frac{\mathrm d\rho}\rho,\qquad f(\rho)=\frac2{\pi^2}\int_0^\infty F(\tau)\,\tau\sinh(\pi\tau)\,K_{\ii\tau}(\rho)\dd\tau .
+\end{equation}
+\end{keybox}
+\emph{Check.} $K_{\ii\tau}$ solves $\mathcal AK_{\ii\tau}=\tau^2K_{\ii\tau}$. By \eqref{eq:multproof}, when the boundary terms vanish, the transform of $\mathcal Af$ is $\tau^2F(\tau)$.
+
+\subsection{Solving Problem D}
+Transform $u_{\theta\theta}=\mathcal Au$ in $\rho$:
+\[U_{\theta\theta}=\tau^2U,\qquad U(\tau,0)=F(\tau),\qquad U(\tau,\alpha)=0 .\]
+Write $U=A\sinh(\tau(\alpha-\theta))+B\sinh(\tau\theta)$. At $\theta=\alpha$, $B\sinh(\tau\alpha)=0$, so $B=0$. At $\theta=0$, $A\sinh(\tau\alpha)=F(\tau)$. Invert with \eqref{eq:KL}, remembering that the data as a function of $\rho$ are $f(\rho/\mu)$:
+\begin{result}[Absorbing wedge]\label{res:D}
+\[u(r,\theta)=\frac2{\pi^2}\int_0^\infty F(\tau)\,\tau\sinh(\pi\tau)\,\frac{\sinh(\tau(\alpha-\theta))}{\sinh(\tau\alpha)}\,K_{\ii\tau}(\mu r)\dd\tau,\qquad F(\tau)=\int_0^\infty f\Bigl(\frac\rho\mu\Bigr)K_{\ii\tau}(\rho)\frac{\mathrm d\rho}\rho .\]
+\end{result}
+\noindent\textbf{Comparison with Problem C.} There the angular factor was $\sin(s(\alpha-\theta))/\sin(s\alpha)$. With $s=\ii\tau$ it becomes the factor above, because $\sin(\ii x)=\ii\sinh x$ and the factors $\ii$ cancel. The poles are at $\tau=\ii m\pi/\alpha$, the same corner exponents $m\pi/\alpha$ as before. Near the vertex, where $\mu r\ll1$, absorption no longer matters and the behaviour is that of Problem~C.
+
+\section{The Mehler--Fock transform and Problem E}\label{app:mf}
+In cylindrical coordinates $(\rho,z)$ the plane $z=0$ carries two different conditions: $u=V_0$ for $\rho<a$ and, by symmetry, $u_z=0$ for $\rho>a$. A Hankel transform in $\rho$ then leads to a pair of coupled integral equations. We avoid this by choosing coordinates in which the disk is a coordinate surface.
+
+\subsection{Toroidal coordinates from a conformal map}\label{app:toroidal}
+In the half-plane $\rho\ge0$ let $\zeta=z+\ii\rho$, and define $w=\eta+\ii\theta$ by
+\begin{equation}\label{eq:map}
+z+\ii\rho=\ii a\coth\frac w2 .
+\end{equation}
+Since $\coth\frac w2=\frac{\ee^w+1}{\ee^w-1}$, multiply numerator and denominator by $\ee^{\bar w}-1$, where $\bar w=\eta-\ii\theta$:
+\begin{align*}
+(\ee^w+1)(\ee^{\bar w}-1)&=\ee^{2\eta}-(\ee^w-\ee^{\bar w})-1=\ee^{2\eta}-1-2\ii\,\ee^\eta\sin\theta,\\
+(\ee^w-1)(\ee^{\bar w}-1)&=\ee^{2\eta}-(\ee^w+\ee^{\bar w})+1=\ee^{2\eta}+1-2\,\ee^\eta\cos\theta .
+\end{align*}
+Divide both by $2\ee^\eta$: $\coth\frac w2=\frac{\sinh\eta-\ii\sin\theta}{\cosh\eta-\cos\theta}$. Multiply by $\ii a$ and separate real and imaginary parts:
+\begin{equation}\label{eq:toroidal}
+\rho=\frac{a\sinh\eta}D,\qquad z=\frac{a\sin\theta}D,\qquad D=\cosh\eta-\cos\theta,\qquad\eta>0,\ -\pi<\theta\le\pi .
+\end{equation}
+The important curves are:
+\begin{itemize}
+\item $\theta=\pm\pi$: $z=0$ and $\rho=\frac{a\sinh\eta}{\cosh\eta+1}=a\tanh\frac\eta2\in[0,a)$. This is the \textbf{disk}, with $\theta=\pi$ its upper face (approached from $z>0$) and $\theta=-\pi$ its lower face.
+\item $\theta=0$: $z=0$ and $\rho=\frac{a\sinh\eta}{\cosh\eta-1}=a\coth\frac\eta2\in(a,\infty)$. This is the plane $z=0$ \textbf{outside} the disk.
+\item $\eta\to\infty$: $\rho\to a$, $z\to0$. This is the \textbf{rim}. The line $\eta=0$ is the axis $\rho=0$.
+\item $(\eta,\theta)\to(0,0)$: $\coth\frac w2\approx\frac2w$, so $R=\sqrt{\rho^2+z^2}=|\zeta|\approx\frac{2a}{\sqrt{\eta^2+\theta^2}}\to\infty$. This is \textbf{infinity}.
+\end{itemize}
+The space outside the disk has become the strip $\eta>0$, $-\pi<\theta<\pi$, and the disk its two edges.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.86\textwidth]{toroidal}
+\caption{(a) Toroidal coordinates. (b) The potential of Problem E, computed from Result~\ref{res:E}.}\label{fig:toroidal}
+\end{figure}
+
+\subsection{Laplace's equation in the new coordinates}
+For $u(\rho,z)$, Laplace's equation is $u_{\rho\rho}+\frac1\rho u_\rho+u_{zz}=0$.
+\begin{result}[Conformal form]\label{res:conformal}
+With $h=|\mathrm d\zeta/\mathrm dw|$, $\ \partial_\eta(\rho\,u_\eta)+\partial_\theta(\rho\,u_\theta)=h^2\rho\Bigl(u_{\rho\rho}+\dfrac1\rho u_\rho+u_{zz}\Bigr).$
+\end{result}
+\begin{proof}
+The map $w\mapsto\zeta=z+\ii\rho$ is analytic, so the Cauchy--Riemann equations hold: $z_\eta=\rho_\theta$ and $z_\theta=-\rho_\eta$. They have three consequences:
+\begin{gather*}
+z_\eta^2+z_\theta^2=\rho_\eta^2+\rho_\theta^2=h^2,\qquad z_\eta\rho_\eta+z_\theta\rho_\theta=\rho_\theta\rho_\eta-\rho_\eta\rho_\theta=0,\\
+z_{\eta\eta}+z_{\theta\theta}=0,\qquad\rho_{\eta\eta}+\rho_{\theta\theta}=0 .
+\end{gather*}
+The chain rule gives $u_\eta=u_zz_\eta+u_\rho\rho_\eta$ and $u_\theta=u_zz_\theta+u_\rho\rho_\theta$. Differentiate again and add:
+\begin{align*}
+u_{\eta\eta}+u_{\theta\theta}={}&u_{zz}(z_\eta^2+z_\theta^2)+2u_{z\rho}(z_\eta\rho_\eta+z_\theta\rho_\theta)+u_{\rho\rho}(\rho_\eta^2+\rho_\theta^2)\\
+&+u_z(z_{\eta\eta}+z_{\theta\theta})+u_\rho(\rho_{\eta\eta}+\rho_{\theta\theta})=h^2(u_{zz}+u_{\rho\rho}).
+\end{align*}
+Similarly, $\rho_\eta u_\eta+\rho_\theta u_\theta=u_z(\rho_\eta z_\eta+\rho_\theta z_\theta)+u_\rho(\rho_\eta^2+\rho_\theta^2)=h^2u_\rho$. By the product rule the left side of the claim is
+\[\rho(u_{\eta\eta}+u_{\theta\theta})+\rho_\eta u_\eta+\rho_\theta u_\theta=h^2\bigl[\rho(u_{zz}+u_{\rho\rho})+u_\rho\bigr].\qedhere\]
+\end{proof}
+So Laplace's equation is $\partial_\eta(\rho u_\eta)+\partial_\theta(\rho u_\theta)=0$ with $\rho=a\sinh\eta/D$. The factor $1/D$ couples $\eta$ and $\theta$. The substitution $u=\sqrt D\,v$ removes it.
+\begin{result}[Separated form]\label{res:separated}
+With $u=\sqrt D\,v$,
+\[\partial_\eta(\rho u_\eta)+\partial_\theta(\rho u_\theta)=\frac{a\sinh\eta}{\sqrt D}\Bigl[\frac1{\sinh\eta}\partial_\eta(\sinh\eta\,v_\eta)+v_{\theta\theta}+\frac14v\Bigr].\]
+\end{result}
+\begin{proof}
+Drop the constant $a$. Write $S=\sinh\eta$ and $c=\cosh\eta$, so $\rho=S/D$, $D_\eta=S$ and $D_\theta=\sin\theta$. From $u_\eta=D^{1/2}v_\eta+\frac12SD^{-1/2}v$ and the analogous formula in $\theta$,
+\[\rho u_\eta=SD^{-1/2}v_\eta+\tfrac12S^2D^{-3/2}v,\qquad\rho u_\theta=SD^{-1/2}v_\theta+\tfrac12S\sin\theta\,D^{-3/2}v .\]
+Differentiate the first in $\eta$:
+\begin{align*}
+\partial_\eta(\rho u_\eta)={}&cD^{-1/2}v_\eta+SD^{-1/2}v_{\eta\eta}-\tfrac12S^2D^{-3/2}v_\eta\\
+&+ScD^{-3/2}v+\tfrac12S^2D^{-3/2}v_\eta-\tfrac34S^3D^{-5/2}v .
+\end{align*}
+The two terms $\mp\frac12S^2D^{-3/2}v_\eta$ cancel. Differentiate the second in $\theta$:
+\begin{align*}
+\partial_\theta(\rho u_\theta)={}&SD^{-1/2}v_{\theta\theta}-\tfrac12S\sin\theta\,D^{-3/2}v_\theta\\
+&+\tfrac12S\cos\theta\,D^{-3/2}v+\tfrac12S\sin\theta\,D^{-3/2}v_\theta-\tfrac34S\sin^2\theta\,D^{-5/2}v .
+\end{align*}
+The two terms $\mp\frac12S\sin\theta\,D^{-3/2}v_\theta$ cancel. Add the results and collect:
+\[SD^{-1/2}\Bigl[v_{\eta\eta}+\frac cSv_\eta+v_{\theta\theta}\Bigr]+SD^{-5/2}v\Bigl[cD+\tfrac12\cos\theta\,D-\tfrac34(S^2+\sin^2\theta)\Bigr].\]
+Now $S^2+\sin^2\theta=(c^2-1)+(1-\cos^2\theta)=(c-\cos\theta)(c+\cos\theta)=D(c+\cos\theta)$. The last bracket is
+\[D\bigl[c+\tfrac12\cos\theta-\tfrac34c-\tfrac34\cos\theta\bigr]=\tfrac14D(c-\cos\theta)=\tfrac14D^2,\]
+so the $v$-term is $SD^{-1/2}\cdot\frac14v$. Finally $v_{\eta\eta}+\frac cSv_\eta=\frac1S\partial_\eta(Sv_\eta)$.
+\end{proof}
+Laplace's equation is therefore
+\begin{equation}\label{eq:sep}
+\frac1{\sinh\eta}\partial_\eta(\sinh\eta\,v_\eta)+v_{\theta\theta}+\frac14v=0 .
+\end{equation}
+Put $x=\cosh\eta\in(1,\infty)$. Then $\partial_\eta=\sinh\eta\,\partial_x$ and $\sinh^2\eta=x^2-1$, so the first term is $\dx x\bigl[(x^2-1)v_x\bigr]$. With
+\begin{equation}\label{eq:M}
+My=-\dx x\Bigl[(x^2-1)y'\Bigr]\quad\text{on }(1,\infty),\qquad p=x^2-1,\ q=0,\ w=1,
+\end{equation}
+equation \eqref{eq:sep} reads $v_{\theta\theta}=\bigl(M-\frac14\bigr)v$.
+
+\subsection{Applying the recipe}
+\emph{Step 1: the eigenvalue problem.} $My=\lambda y$ reads $(x^2-1)y''+2xy'+\lambda y=0$. Multiplied by $-1$ it is Legendre's equation $(1-x^2)y''-2xy'+\nu(\nu+1)y=0$ with $\nu(\nu+1)=-\lambda$. Completing the square, $(\nu+\frac12)^2=\frac14-\lambda$, so
+\[\nu=-\tfrac12+\sqrt{\tfrac14-\lambda},\]
+where the root has positive real part. This is analytic except on the cut $\lambda\ge\frac14$.
+
+\emph{Step 2: the two solutions.} At $x=1$, which is the axis, the potential must be finite, so $\varphi=P_\nu$. At infinity take $\psi=Q_\nu$, which behaves like $x^{-\nu-1}$. Off the cut $\Re\nu>-\frac12$, so $|\psi|^2$ decays faster than $1/x$ and $\psi$ is square-integrable.
+
+\emph{Step 3: the Wronskian.} By \eqref{eq:legW}, $pW=(x^2-1)\cdot\frac1{1-x^2}=-1$. There are no eigenvalues, and $G(x,\xi;\lambda)=P_\nu(x_<)Q_\nu(x_>)$.
+
+\emph{Step 4: the jump.} Write $\lambda=\frac14+\tau^2$, $\tau>0$. Just above the cut $\frac14-\lambda=-\tau^2-\ii0$, whose root with positive real part is $-\ii\tau$ (plus an infinitesimal positive real part). So $\nu_+=-\frac12-\ii\tau$. Just below, $\nu_-=-\frac12+\ii\tau=-\nu_+-1$. Since $P_\nu=P_{-\nu-1}$, $P$ is the same on both lips. By \eqref{eq:legconn},
+\[Q_{\nu_+}-Q_{\nu_-}=\pi\cot(\nu_+\pi)\,P_{\nu_+},\qquad\cot\Bigl(-\frac\pi2-\ii\pi\tau\Bigr)=\tan(\ii\pi\tau)=\ii\tanh(\pi\tau).\]
+Here $\cot(-\frac\pi2-y)=\tan y$ was used. Hence
+\[G_+-G_-=\ii\pi\tanh(\pi\tau)\,\Pc(x)\,\Pc(\xi).\]
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\textwidth]{mf-planes}
+\caption{(a) The strip $w=\eta+\ii\theta$. The disk is the two edges $\theta=\pm\pi$. (b) The cut $\lambda\ge\frac14$ of the Green's function of $M$.}\label{fig:mfplanes}
+\end{figure}
+
+\emph{Step 5: insert.} With $\mathrm d\lambda=2\tau\dd\tau$ and $w=1$, the constant is $\frac{1}{2\pi\ii}\cdot\ii\pi\cdot2=1$:
+\begin{keybox}{Mehler--Fock transform}
+\begin{equation}\label{eq:MF}
+F(\tau)=\int_1^\infty f(x)\,\Pc(x)\dd x,\qquad f(x)=\int_0^\infty F(\tau)\,\tau\tanh(\pi\tau)\,\Pc(x)\dd\tau .
+\end{equation}
+\end{keybox}
+\emph{Check.} $M\Pc=(\frac14+\tau^2)\Pc$, so $M$ becomes multiplication by $\frac14+\tau^2$.
+
+\subsection{Solving Problem E}\label{app:solveE}
+Transform $v_{\theta\theta}=(M-\frac14)v$ in $x$:
+\[V_{\theta\theta}=\bigl(\tfrac14+\tau^2-\tfrac14\bigr)V=\tau^2V,\qquad-\pi<\theta<\pi .\]
+The problem is unchanged by $z\to-z$, that is $\theta\to-\theta$, so $V$ is even: $V=A(\tau)\cosh(\tau\theta)$. On the disk, $\theta=\pm\pi$ and $D=\cosh\eta+1=1+x$, so $u=V_0$ means $v=V_0/\sqrt{1+x}$. If $F$ is the transform of $(1+x)^{-1/2}$, matching at $\theta=\pi$ gives $A(\tau)\cosh(\pi\tau)=V_0F(\tau)$.
+\paragraph{The transform of the data.} The function $(1+x)^{-1/2}$ decays too slowly for the forward integral in \eqref{eq:MF} to converge. Instead we find $F$ from the inversion formula. Appendix~\ref{app:diskdata} proves
+\begin{equation}\label{eq:diskdata}
+\sqrt2\int_0^\infty\frac{\Pc(x)}{\cosh(\pi\tau)}\dd\tau=\frac1{\sqrt{1+x}} .
+\end{equation}
+Comparing with \eqref{eq:MF}, $F(\tau)\,\tau\tanh(\pi\tau)=\sqrt2/\cosh(\pi\tau)$. Then
+\[A(\tau)\,\tau\tanh(\pi\tau)=\frac{V_0F(\tau)\,\tau\tanh(\pi\tau)}{\cosh(\pi\tau)}=\frac{\sqrt2\,V_0}{\cosh^2(\pi\tau)} .\]
+Invert, and multiply by $\sqrt D$:
+\begin{result}[Potential of a charged disk]\label{res:E}
+\[u=V_0\sqrt{2(\cosh\eta-\cos\theta)}\int_0^\infty\frac{\cosh(\tau\theta)}{\cosh^2(\pi\tau)}\,\Pc(\cosh\eta)\dd\tau .\]
+\end{result}
+\noindent\textbf{Direct check.} The result can be verified without the transform.
+\begin{itemize}
+\item \emph{Equation.} For each $\tau$, $\cosh(\tau\theta)\Pc(x)$ satisfies $v_{\theta\theta}=\tau^2v=(M-\frac14)v$. So $u=\sqrt D\,v$ satisfies Laplace's equation by Result~\ref{res:separated}.
+\item \emph{On the disk.} At $\theta=\pm\pi$ one factor $\cosh(\pi\tau)$ cancels, and \eqref{eq:diskdata} gives $u=V_0\sqrt{1+x}\cdot\frac1{\sqrt{1+x}}=V_0$.
+\item \emph{At infinity.} As $(\eta,\theta)\to(0,0)$ the square root tends to zero and the integral stays finite, so $u\to0$.
+\end{itemize}
+
+\subsection{Proof of the disk-data formula}\label{app:diskdata}
+\paragraph{Step 1: a Fourier integral.} \textbf{Claim.} $\displaystyle\int_0^\infty\frac{\cos(\tau t)}{\cosh(\pi\tau)}\dd\tau=\frac1{2\cosh(t/2)}$ for real $t$.
+
+Let $I=\int_{-\infty}^\infty\frac{\ee^{\ii\tau t}}{\cosh(\pi\tau)}\dd\tau$. Since $\sin(\tau t)/\cosh(\pi\tau)$ is odd, $I$ is twice the required integral. Integrate $g(z)=\ee^{\ii zt}/\cosh(\pi z)$ counterclockwise around the rectangle with corners $\pm R$ and $\pm R+\ii$.
+\begin{itemize}
+\item \emph{Top side.} $\cosh(\pi(\tau+\ii))=-\cosh(\pi\tau)$ and $\ee^{\ii(\tau+\ii)t}=\ee^{-t}\ee^{\ii\tau t}$. It is traversed from right to left, which cancels the minus sign, so it contributes $+\ee^{-t}I$ in the limit.
+\item \emph{Vertical sides.} $|\cosh(\pi(\pm R+\ii y))|\ge\sinh(\pi R)$, while $|\ee^{\ii zt}|=\ee^{-yt}$ is bounded. They vanish as $R\to\infty$.
+\item \emph{Inside.} The only zero of $\cosh(\pi z)$ is $z=\ii/2$. By CA1 the residue is $\frac{\ee^{-t/2}}{\pi\sinh(\ii\pi/2)}=\frac{\ee^{-t/2}}{\ii\pi}$.
+\end{itemize}
+So $(1+\ee^{-t})I=2\pi\ii\cdot\frac{\ee^{-t/2}}{\ii\pi}=2\ee^{-t/2}$, and $I=\frac2{\ee^{t/2}+\ee^{-t/2}}=\frac1{\cosh(t/2)}$.
+
+\paragraph{Step 2: insert Mehler's integral.} Put $x=\cosh\eta$, use \eqref{eq:mehlerint}, exchange the order of integration, and apply Step 1. The constant is $\sqrt2\cdot\frac{\sqrt2}\pi\cdot\frac12=\frac1\pi$:
+\begin{align*}
+\sqrt2\int_0^\infty\frac{\Pc(\cosh\eta)}{\cosh(\pi\tau)}\dd\tau&=\frac2\pi\int_0^\eta\frac1{\sqrt{\cosh\eta-\cosh t}}\Bigl[\int_0^\infty\frac{\cos(\tau t)}{\cosh(\pi\tau)}\dd\tau\Bigr]\mathrm dt\\&=\frac1\pi\int_0^\eta\frac{\mathrm dt}{\cosh\frac t2\sqrt{\cosh\eta-\cosh t}} .
+\end{align*}
+
+\paragraph{Step 3: an elementary integral.} Substitute $y=\sinh\frac t2$ and let $S=\sinh\frac\eta2$. Since $\cosh t=1+2\sinh^2\frac t2$,
+\[\cosh\eta-\cosh t=2(S^2-y^2),\qquad\mathrm dy=\tfrac12\cosh\tfrac t2\dd t,\qquad\frac{\mathrm dt}{\cosh\frac t2}=\frac{2\dd y}{\cosh^2\frac t2}=\frac{2\dd y}{1+y^2}.\]
+Then put $y=S\sin\phi$, for which $\mathrm dy/\sqrt{S^2-y^2}=\mathrm d\phi$:
+\[\frac1\pi\int_0^S\frac{2\dd y}{(1+y^2)\sqrt2\sqrt{S^2-y^2}}=\frac{\sqrt2}\pi\int_0^{\pi/2}\frac{\mathrm d\phi}{1+S^2\sin^2\phi} .\]
+With $q=\tan\phi$, $\sin^2\phi=\frac{q^2}{1+q^2}$ and $\mathrm d\phi=\frac{\mathrm dq}{1+q^2}$, so
+\[\int_0^{\pi/2}\frac{\mathrm d\phi}{1+S^2\sin^2\phi}=\int_0^\infty\frac{\mathrm dq}{1+(1+S^2)q^2}=\frac\pi{2\sqrt{1+S^2}}=\frac\pi{2\cosh(\eta/2)} .\]
+The expression equals $\frac{\sqrt2}\pi\cdot\frac\pi{2\cosh(\eta/2)}=\frac1{\sqrt2\cosh(\eta/2)}$. Since $1+\cosh\eta=2\cosh^2\frac\eta2$, this is $\frac1{\sqrt{1+\cosh\eta}}$, which proves \eqref{eq:diskdata}. \qed
+
+\subsection{Capacitance and contact resistance}\label{app:cap}
+\paragraph{The far field.} As $w\to0$, $\cosh\eta\approx1+\frac{\eta^2}2$ and $\cos\theta\approx1-\frac{\theta^2}2$, so $2D\approx\eta^2+\theta^2$. Also $\Pc(\cosh\eta)\to1$ and $\cosh(\tau\theta)\to1$. Since $\int_0^\infty\frac{\mathrm d\tau}{\cosh^2(\pi\tau)}=\bigl[\frac1\pi\tanh(\pi\tau)\bigr]_0^\infty=\frac1\pi$ and $\sqrt{\eta^2+\theta^2}\approx2a/R$,
+\begin{equation}\label{eq:far}
+u\approx V_0\cdot\frac{2a}R\cdot\frac1\pi=\frac{2aV_0}\pi\cdot\frac1R\qquad(R\to\infty).
+\end{equation}
+\paragraph{Capacitance.} Far from a charged body the potential is $Q/(4\pi\varepsilon_0R)$. Equating this with \eqref{eq:far}, $Q=4\pi\varepsilon_0\cdot\frac{2aV_0}\pi=8\varepsilon_0aV_0$, so
+\[C=\frac Q{V_0}=8\varepsilon_0a .\]
+For $a=5$~cm, $C=8(8.854\times10^{-12})(0.05)\approx3.5$~pF. A sphere has $4\pi\varepsilon_0a\approx5.6$~pF, and the ratio is $8/4\pi=2/\pi\approx64\%$.
+\paragraph{Spreading resistance.} In a conductor the current density is $\mathbf J=-\sigma\nabla u$, and $u$ again satisfies Laplace's equation. By \eqref{eq:far}, $-u_R=\frac{2aV_0}{\pi R^2}$, so the current through a large sphere is
+\[\sigma\cdot4\pi R^2\cdot\frac{2aV_0}{\pi R^2}=8\sigma aV_0 .\]
+A contact on the surface of a large conductor is the lower half of this picture (Figure~\ref{fig:disk}(b)). By symmetry $u_z=0$ on the plane outside the disk, which is exactly an insulating surface. The half-space carries half the current, $I=4\sigma aV_0$, so
+\[R_{\text{spread}}=\frac{V_0}I=\frac1{4\sigma a} .\]
+For copper ($\sigma=5.96\times10^7$~S/m) and $a=20~\mu$m this is about $0.21$~m$\Omega$.
+
+\section{Numerical checks}\label{app:num}
+The checks in Table~\ref{tab:num} were run in Python with NumPy, SciPy and mpmath. Each one uses a method that does not rely on the formula being tested, and each was run at several points. The table gives the largest absolute error.
+\begin{description}[style=nextline,leftmargin=1.2em]
+\item[Semi-infinite rod.] Talbot inversion of \eqref{eq:Usemi} at $\kappa t=0.05,0.2,1,5$, against Result~\ref{res:A}.
+\item[Finite rod.] Talbot inversion of \eqref{eq:Ufinite} with $L=1$, against Result~\ref{res:finite}.
+\item[Gaussian radial flow.] Quadrature of the Hankel inversion integral \eqref{eq:Bsol}, against Result~\ref{res:B}.
+\item[Wedge.] Direct quadrature of \eqref{eq:invC} along $\Re s=\pi/2\alpha$, against Result~\ref{res:C}. This error is larger than the others because the integral is truncated at $|\Im s|=40$.
+\item[Kontorovich--Lebedev pair.] The test function is $\rho\,\ee^{-\rho}$, whose transform is $\pi\tau/\sinh(\pi\tau)$. The forward integral is compared with this transform, and the inverse integral with the function itself.
+\item[Charged disk.] Quadrature of Result~\ref{res:E} at five points around the disk, against the classical closed form
+\[u=\frac{2V_0}\pi\arcsin\frac{2a}{\sqrt{(\rho+a)^2+z^2}+\sqrt{(\rho-a)^2+z^2}} .\]
+\end{description}
+Formula \eqref{eq:diskdata} was tested separately with mpmath at $\eta=0.5,1,2$. The largest error was $4\times10^{-22}$.
+
+A minimal version of the first check:
+\begin{lstlisting}
+import mpmath as mp
+kappa, T0, x = 1.0, 1.0, 0.5
+F = lambda s: (T0 / s) * mp.exp(-x * mp.sqrt(s / kappa))   # transformed solution
+for t in [0.05, 0.2, 1.0, 5.0]:
+    numeric = mp.invertlaplace(F, t, method="talbot")      # Bromwich, numerically
+    exact = T0 * mp.erfc(x / (2 * mp.sqrt(kappa * t)))     # closed form
+    print(t, numeric, exact, abs(numeric - exact))
+\end{lstlisting}
+\paragraph{Practical points.} Hankel integrals oscillate and decay slowly, so they should be integrated in pieces. In the Kontorovich--Lebedev integrals $\sinh(\pi\tau)$ grows while $K_{\ii\tau}$ decays, so their product needs extra working precision.

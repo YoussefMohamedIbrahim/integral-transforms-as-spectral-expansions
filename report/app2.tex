@@ -1,0 +1,312 @@
+\section{The Hankel transform and Problem B}\label{app:hankel}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.68\textwidth]{plate}
+\caption{Problem B seen from above: an infinite plate with a heated disk of radius $a$.}\label{fig:plate}
+\end{figure}
+\subsection{The operator}
+In polar coordinates the Laplacian is $\partial_{rr}+\frac1r\partial_r+\frac1{r^2}\partial_{\theta\theta}$. On functions of the form $y(r)\ee^{\ii\nu\theta}$ it acts as the Bessel operator
+\begin{equation}\label{eq:Bnu}
+B_\nu=\frac{\mathrm d^2}{\mathrm dr^2}+\frac1r\dx r-\frac{\nu^2}{r^2},\qquad B_\nu J_\nu(kr)=-k^2J_\nu(kr).
+\end{equation}
+For the second statement, put $x=kr$ and $y(r)=J_\nu(x)$. Then $y'=kJ_\nu'(x)$, $y''=k^2J_\nu''(x)$, and
+\[B_\nu y=k^2\Bigl[J_\nu''+\frac1xJ_\nu'-\frac{\nu^2}{x^2}J_\nu\Bigr]=-k^2J_\nu\]
+by Bessel's equation. Since $-B_\nu y=\frac1r\bigl[-(ry')'+\frac{\nu^2}ry\bigr]$, the form \eqref{eq:SL} has $p=r$, $q=\nu^2/r$ and $w=r$. Problem~B has no angular dependence, so $\nu=0$.
+
+\subsection{On a disk: a discrete spectrum}
+On $0\le r\le R$ with $y(R)=0$, the bounded eigenfunctions are $J_\nu(k_mr)$ with $k_m=j_m/R$, where $j_m$ is the $m$-th positive zero of $J_\nu$. They are orthogonal with weight $r$, because the bracket in \eqref{eq:lagint} vanishes at $r=0$ (where $p=0$) and at $r=R$. Multiply $f=\sum_mc_mJ_\nu(k_mr)$ by $J_\nu(k_nr)\,r$ and integrate. Only $m=n$ survives, and the norm is given by Appendix~\ref{app:norm}:
+\begin{equation}\label{eq:FB}
+f(r)=\sum_{m=1}^\infty c_mJ_\nu(k_mr),\qquad c_m=\frac{2}{R^2J_{\nu+1}(j_m)^2}\int_0^Rf(\rho)J_\nu(k_m\rho)\,\rho\dd\rho .
+\end{equation}
+
+\subsection{Letting the disk grow}\label{app:growdisk}
+To let $R\to\infty$ we need the spacing of the zeros and the size of $J_{\nu+1}$ at the zeros. Both follow from the next result, proved in Appendix~\ref{app:largex}. From here on $\nu=n$ is an integer.
+\begin{result}[Large-$x$ form of $J_n$]\label{res:largex}
+For integer $n\ge0$ and $x\to\infty$,
+\[J_n(x)=\sqrt{\frac2{\pi x}}\cos\Bigl(x-\frac{n\pi}2-\frac\pi4\Bigr)+O\Bigl(\frac1x\Bigr).\]
+\end{result}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.72\textwidth]{bessel-asymptotic}
+\caption{$J_0$ and $J_1$ (solid) against the form in Result~\ref{res:largex} (dashed).}\label{fig:bessel}
+\end{figure}
+\paragraph{Spacing of the zeros.} Factor out the square root:
+\[J_n(x)=\sqrt{\tfrac2{\pi x}}\Bigl[\cos\bigl(x-\tfrac{n\pi}2-\tfrac\pi4\bigr)+O(x^{-1/2})\Bigr].\]
+At a zero $j_m$ the cosine is $O(j_m^{-1/2})$, so $j_m$ is within $O(j_m^{-1/2})$ of a zero of the cosine. Those are $\pi$ apart. Hence $j_{m+1}-j_m\to\pi$, and $\Delta k=k_{m+1}-k_m\approx\pi/R$.
+\paragraph{Size at the zeros.} Apply the result to order $n+1$, using $\cos(\phi-\frac\pi2)=\sin\phi$:
+\[J_{n+1}(x)=\sqrt{\tfrac{2}{\pi x}}\Bigl[\sin\bigl(x-\tfrac{n\pi}2-\tfrac\pi4\bigr)+O(x^{-1/2})\Bigr].\]
+At $x=j_m$ the cosine is $O(j_m^{-1/2})$, so $\sin^2=1-\cos^2=1-O(1/j_m)$. Therefore $J_{n+1}(j_m)^2\approx\frac2{\pi j_m}=\frac{2}{\pi k_mR}$.
+\paragraph{The limit.} Let $F_R(k)=\int_0^Rf(\rho)J_n(k\rho)\rho\dd\rho$. Then
+\[c_m\approx\frac2{R^2}\cdot\frac{\pi k_mR}2F_R(k_m)=k_mF_R(k_m)\,\frac\pi R\approx k_mF_R(k_m)\,\Delta k,\]
+so $f(r)\approx\sum_mF_R(k_m)J_n(k_mr)\,k_m\,\Delta k$. This is a Riemann sum. As $R\to\infty$:
+\begin{keybox}{Hankel transform of order $n$}
+\begin{equation}\label{eq:hankel}
+F(k)=\int_0^\infty f(r)J_n(kr)\,r\dd r,\qquad f(r)=\int_0^\infty F(k)J_n(kr)\,k\dd k .
+\end{equation}
+\end{keybox}
+
+\subsection{The Bessel operator becomes multiplication}
+Let $g(r)=J_\nu(kr)$. Since $B_\nu f=\frac1r(rf')'-\frac{\nu^2}{r^2}f$, the weight $r$ cancels the factor $\frac1r$:
+\[\int_0^\infty(B_\nu f)\,g\,r\dd r=\int_0^\infty(rf')'g\dd r-\int_0^\infty\frac{\nu^2}rfg\dd r .\]
+Integrate the first term by parts twice:
+\[\int_0^\infty(rf')'g\dd r=\bigl[rf'g\bigr]_0^\infty-\int_0^\infty f'(rg')\dd r=\bigl[r(f'g-fg')\bigr]_0^\infty+\int_0^\infty f\,(rg')'\dd r .\]
+For $f$ regular at $0$ and decaying fast enough at infinity, the bracket vanishes. What remains is
+\begin{equation}\label{eq:hankelrule}
+\int_0^\infty(B_\nu f)\,g\,r\dd r=\int_0^\infty f\Bigl[(rg')'-\frac{\nu^2}rg\Bigr]\dd r=\int_0^\infty f\,(B_\nu g)\,r\dd r=-k^2F(k).
+\end{equation}
+
+\subsection{Solving Problem B}
+Apply the transform of order $0$ to \eqref{eq:B}. By \eqref{eq:hankelrule}, $U_t=-\kappa k^2U$ with $U(k,0)=F(k)$, so $U=F(k)\ee^{-\kappa k^2t}$ and
+\begin{equation}\label{eq:Bsol}
+u(r,t)=\int_0^\infty F(k)\,\ee^{-\kappa k^2t}J_0(kr)\,k\dd k .
+\end{equation}
+\paragraph{Gaussian start.} Let $f(r)=\ee^{-\alpha r^2}$. By Appendix~\ref{app:gaussbessel}, $F(k)=\frac1{2\alpha}\ee^{-k^2/4\alpha}$. Hence $F(k)\ee^{-\kappa k^2t}=\frac1{2\alpha}\ee^{-\beta k^2}$ with $\beta=\frac1{4\alpha}+\kappa t$. Use the same integral again with $r$ and $k$ exchanged and $\beta$ in place of $\alpha$:
+\[u(r,t)=\frac1{2\alpha}\int_0^\infty\ee^{-\beta k^2}J_0(rk)\,k\dd k=\frac1{2\alpha}\cdot\frac1{2\beta}\,\ee^{-r^2/4\beta}.\]
+Since $4\alpha\beta=1+4\alpha\kappa t$ and $\frac1{4\beta}=\frac{\alpha}{1+4\alpha\kappa t}$:
+\begin{result}[Radial heat flow from a Gaussian]\label{res:B}
+$\displaystyle u(r,t)=\frac1{1+4\alpha\kappa t}\exp\Bigl(-\frac{\alpha r^2}{1+4\alpha\kappa t}\Bigr).$
+\end{result}
+\noindent At $t=0$ this is $\ee^{-\alpha r^2}$. At late times the peak decays like $1/t$. In one dimension the rate is $1/\sqrt t$, because heat spreads along a line instead of over an area.
+\paragraph{Uniformly heated disk.} Let $f=T_0$ for $r<a$ and $0$ otherwise. Substitute $x=kr$ and use $(xJ_1)'=xJ_0$ from \eqref{eq:Jrec}:
+\[F(k)=T_0\int_0^aJ_0(kr)\,r\dd r=\frac{T_0}{k^2}\int_0^{ka}xJ_0(x)\dd x=\frac{T_0}{k^2}\,ka\,J_1(ka)=\frac{T_0a}kJ_1(ka).\]
+Then $u(r,t)=T_0a\int_0^\infty J_1(ka)J_0(kr)\ee^{-\kappa k^2t}\dd k$. This integral has no elementary form and is evaluated numerically in Figure~\ref{fig:radial}.
+\paragraph{Where the continuous spectrum shows.} On a disk of radius $R$ the spectrum of $B_0$ is the discrete set $-(j_m/R)^2$. As $R\to\infty$ it fills $(-\infty,0]$. If Problem~B is transformed in time instead, the bounded radial solution contains $K_0(r\sqrt{s/\kappa})$. The square root gives a branch cut on the negative real axis (Figure~\ref{fig:hcont}(a)), as in Appendix~\ref{app:semi}.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\textwidth]{hankel-contours}
+\caption{(a) Problem B in the $s$-plane: the same keyhole as for Problem A. (b) The sector used for the Fresnel integral.}\label{fig:hcont}
+\end{figure}
+
+\subsection{Proof of the large-$x$ form of $J_n$}\label{app:largex}
+\paragraph{Step 1: the Fresnel integral.} \textbf{Claim.} $\displaystyle\int_0^\infty\ee^{-\ii t^2}\dd t=\frac{\sqrt\pi}2\ee^{-\ii\pi/4}$, and $\displaystyle\int_{-\infty}^\infty\ee^{-\ii xv^2/2}\dd v=\sqrt{\frac{2\pi}x}\,\ee^{-\ii\pi/4}$ for $x>0$.
+
+Integrate $\ee^{-z^2}$ around the sector of Figure~\ref{fig:hcont}(b): from $0$ to $R$ on the real axis, along the arc $z=R\ee^{\ii\phi}$, $0\le\phi\le\pi/4$, and back along the ray $z=t\ee^{\ii\pi/4}$. The integrand is entire, so the total is zero.
+\begin{itemize}
+\item On the ray, $z^2=\ii t^2$ and $\mathrm dz=\ee^{\ii\pi/4}\dd t$, so that piece is $-\ee^{\ii\pi/4}\int_0^R\ee^{-\ii t^2}\dd t$.
+\item On the arc, $|\ee^{-z^2}|=\ee^{-R^2\cos2\phi}$. The graph of $\cos2\phi$ on $[0,\pi/4]$ is concave, so it lies above its chord: $\cos2\phi\ge1-4\phi/\pi$. The arc contributes at most
+\[R\int_0^{\pi/4}\ee^{-R^2(1-4\phi/\pi)}\dd\phi=\frac{\pi}{4R}\bigl(1-\ee^{-R^2}\bigr)\to0 .\]
+\end{itemize}
+Let $R\to\infty$: $\ee^{\ii\pi/4}\int_0^\infty\ee^{-\ii t^2}\dd t=\int_0^\infty\ee^{-t^2}\dd t=\frac{\sqrt\pi}2$. This is the first claim. For the second, the integrand is even. Put $t=v\sqrt{x/2}$, so $\mathrm dv=\sqrt{2/x}\dd t$, and get $2\sqrt{\frac2x}\cdot\frac{\sqrt\pi}{2}\ee^{-\ii\pi/4}=\sqrt{\frac{2\pi}x}\ee^{-\ii\pi/4}$.
+
+\paragraph{Step 2: move to the stationary point.} Bessel's integral (Appendix~\ref{app:besselint}) is $J_n(x)=\frac1\pi\Re\int_0^\pi\ee^{\ii(x\sin\theta-n\theta)}\dd\theta$. The phase $\sin\theta$ is stationary at $\theta=\pi/2$. Put $\theta=\frac\pi2+u$, so $\sin\theta=\cos u$ and $\ee^{-\ii n\theta}=\ee^{-\ii n\pi/2}\ee^{-\ii nu}$:
+\[J_n(x)=\frac1\pi\Re\Bigl[\ee^{-\ii n\pi/2}\int_{-\pi/2}^{\pi/2}\ee^{-\ii nu}\ee^{\ii x\cos u}\dd u\Bigr].\]
+Now put $v=2\sin(u/2)$. It increases from $-\sqrt2$ to $\sqrt2$, and
+\[\cos u=1-2\sin^2\frac u2=1-\frac{v^2}2,\qquad\mathrm dv=\cos\frac u2\dd u .\]
+Therefore
+\begin{equation}\label{eq:statphase}
+\int_{-\pi/2}^{\pi/2}\ee^{-\ii nu}\ee^{\ii x\cos u}\dd u=\ee^{\ii x}\int_{-\sqrt2}^{\sqrt2}h(v)\,\ee^{-\ii xv^2/2}\dd v,\qquad h(v)=\frac{\ee^{-\ii nu(v)}}{\cos(u(v)/2)} .
+\end{equation}
+On this range $\cos(u/2)\ge\cos(\pi/4)>0$, so $h$ is smooth, and $h(0)=1$. Hence $h(v)=1+v\,m(v)$ with $m(v)=\int_0^1h'(vs)\dd s$, which is also smooth.
+
+\paragraph{Step 3: the constant part.} By Step 1,
+\[\int_{-\sqrt2}^{\sqrt2}\ee^{-\ii xv^2/2}\dd v=\sqrt{\frac{2\pi}x}\ee^{-\ii\pi/4}-2\int_{\sqrt2}^\infty\ee^{-\ii xv^2/2}\dd v .\]
+Since $\frac{\mathrm d}{\mathrm dv}\ee^{-\ii xv^2/2}=-\ii xv\,\ee^{-\ii xv^2/2}$, we have $\ee^{-\ii xv^2/2}=\frac{\ii}{xv}\frac{\mathrm d}{\mathrm dv}\ee^{-\ii xv^2/2}$. Integrate by parts:
+\[\int_{\sqrt2}^\infty\ee^{-\ii xv^2/2}\dd v=\Bigl[\frac{\ii}{xv}\ee^{-\ii xv^2/2}\Bigr]_{\sqrt2}^\infty+\frac\ii x\int_{\sqrt2}^\infty\frac{\ee^{-\ii xv^2/2}}{v^2}\dd v .\]
+Each term has modulus at most $\frac1{\sqrt2\,x}$, so the tail is $O(1/x)$.
+
+\paragraph{Step 4: the remainder.} In the same way, $v\,\ee^{-\ii xv^2/2}=\frac\ii x\frac{\mathrm d}{\mathrm dv}\ee^{-\ii xv^2/2}$, so
+\[\int_{-\sqrt2}^{\sqrt2}v\,m(v)\,\ee^{-\ii xv^2/2}\dd v=\frac\ii x\Bigl[m(v)\ee^{-\ii xv^2/2}\Bigr]_{-\sqrt2}^{\sqrt2}-\frac\ii x\int_{-\sqrt2}^{\sqrt2}m'(v)\,\ee^{-\ii xv^2/2}\dd v=O\Bigl(\frac1x\Bigr),\]
+because $m$ and $m'$ are bounded on $[-\sqrt2,\sqrt2]$.
+
+\paragraph{Step 5: conclusion.} Substitute into \eqref{eq:statphase} and then into the formula for $J_n$:
+\[J_n(x)=\frac1\pi\Re\Bigl\{\ee^{\ii(x-n\pi/2)}\Bigl[\sqrt{\tfrac{2\pi}x}\,\ee^{-\ii\pi/4}+O\bigl(\tfrac1x\bigr)\Bigr]\Bigr\}=\sqrt{\frac2{\pi x}}\cos\Bigl(x-\frac{n\pi}2-\frac\pi4\Bigr)+O\Bigl(\frac1x\Bigr),\]
+since $\frac1\pi\sqrt{2\pi/x}=\sqrt{2/(\pi x)}$. This proves Result~\ref{res:largex}. \qed
+
+\section{The Mellin transform and Problem C}\label{app:mellin}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.74\textwidth]{wedge}
+\caption{Problem C: a wedge of angle $\alpha$ with step data on the lower face.}\label{fig:wedge}
+\end{figure}
+\subsection{The operator of scale}
+If $u(r,\theta)$ solves the equation in \eqref{eq:C}, so does $u(cr,\theta)$ for every $c>0$. The operator behind this symmetry is $r\,\mathrm d/\mathrm dr$, whose eigenfunctions are powers: $r\dx r r^{-s}=-s\,r^{-s}$. In the form \eqref{eq:SL}, $-(r\dx r)^2y=r\bigl[-(ry')'\bigr]$, so $p=r$, $q=0$ and $w=1/r$.
+\subsection{Mellin from Fourier}
+Put $r=\ee^x$. Then $r\,\mathrm d/\mathrm dr=\mathrm d/\mathrm dx$, so a dilation in $r$ is a translation in $x$, and the Fourier transform in $x=\ln r$ is the natural one. Define $F(s)=\int_0^\infty f(r)r^{s-1}\dd r$. On $s=c+\ii\omega$, with $\mathrm dr=\ee^x\dd x$,
+\[F(c+\ii\omega)=\int_{-\infty}^\infty f(\ee^x)\,\ee^{(c+\ii\omega-1)x}\,\ee^x\dd x=\int_{-\infty}^\infty g(x)\,\ee^{\ii\omega x}\dd x,\qquad g(x)=f(\ee^x)\,\ee^{cx}.\]
+This is $\hat g(-\omega)$. By \eqref{eq:fourier}, after replacing $\omega$ by $-\omega$, $g(x)=\frac1{2\pi}\int F(c+\ii\omega)\ee^{-\ii\omega x}\dd\omega$. Multiply by $\ee^{-cx}$:
+\[f(\ee^x)=\frac1{2\pi}\int_{-\infty}^\infty F(c+\ii\omega)\,\ee^{-(c+\ii\omega)x}\dd\omega .\]
+With $r=\ee^x$, $s=c+\ii\omega$ and $\mathrm ds=\ii\dd\omega$:
+\begin{keybox}{Mellin transform}
+\begin{equation}\label{eq:mellin}
+F(s)=\int_0^\infty f(r)\,r^{s-1}\dd r,\qquad f(r)=\frac1{2\pi\ii}\int_{c-\ii\infty}^{c+\ii\infty}F(s)\,r^{-s}\dd s .
+\end{equation}
+\end{keybox}
+The forward integral converges in a vertical strip fixed by the behaviour of $f$ at $0$ and $\infty$, and the line $\Re s=c$ must lie in that strip.
+\paragraph{Key property.} Inside the strip the boundary terms vanish, and
+\[\int_0^\infty(rf')\,r^{s-1}\dd r=\int_0^\infty f'\,r^s\dd r=\bigl[fr^s\bigr]_0^\infty-s\int_0^\infty f\,r^{s-1}\dd r=-sF(s).\]
+Applying this twice, the transform of $(r\dx r)^2f$ is $s^2F(s)$.
+
+\subsection{Solving Problem C}\label{app:solveC}
+Since $r\partial_r(ru_r)=r^2u_{rr}+ru_r$, the transform turns \eqref{eq:C} into
+\[U_{\theta\theta}+s^2U=0,\qquad U(s,0)=F(s),\qquad U(s,\alpha)=0 .\]
+Write $U=A\sin(s(\alpha-\theta))+B\sin(s\theta)$. At $\theta=\alpha$, $B\sin(s\alpha)=0$, so $B=0$. At $\theta=0$, $A\sin(s\alpha)=F(s)$. Therefore
+\begin{equation}\label{eq:UC}
+U(s,\theta)=F(s)\,\frac{\sin(s(\alpha-\theta))}{\sin(s\alpha)} .
+\end{equation}
+For step data, $F(s)=\int_0^ar^{s-1}\dd r=a^s/s$ for $\Re s>0$. The zeros of $\sin(s\alpha)$ are at $s=m\pi/\alpha$, so the strip is $0<\Re s<\pi/\alpha$ and
+\begin{equation}\label{eq:invC}
+u(r,\theta)=\frac1{2\pi\ii}\int_{c-\ii\infty}^{c+\ii\infty}\frac1s\Bigl(\frac ar\Bigr)^s\frac{\sin(s(\alpha-\theta))}{\sin(s\alpha)}\dd s,\qquad0<c<\frac\pi\alpha .
+\end{equation}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\textwidth]{mellin-contours}
+\caption{Mellin inversion for the wedge. The line $\Re s=c$ lies in the shaded strip. (a) For $r<a$ close to the left. (b) For $r>a$ close to the right.}\label{fig:mellin}
+\end{figure}
+\paragraph{Closing the contour.} Since $|\sin(\xi+\ii\eta)|^2=\cosh^2\eta-\cos^2\xi$, the estimate of Appendix~\ref{app:finiterod} shows that the ratio of sines is bounded on arcs with $|s\alpha|=(N+\frac12)\pi$. The factor $1/s$ tends to zero, and $(a/r)^s=\ee^{s\ln(a/r)}$. By Jordan's lemma, the arc on the left vanishes when $\ln(a/r)>0$, and the arc on the right when $\ln(a/r)<0$.
+\paragraph{Inside, $r<a$.} Close to the left (counterclockwise). The enclosed poles are:
+\begin{itemize}
+\item $s=0$. As $s\to0$, $\frac{\sin(s(\alpha-\theta))}{\sin(s\alpha)}\to\frac{\alpha-\theta}\alpha$. The only singular factor is $1/s$, so the residue is $\frac{\alpha-\theta}\alpha$.
+\item $s=-m\pi/\alpha$, $m\ge1$. Here $\frac{\mathrm d}{\mathrm ds}\sin(s\alpha)=\alpha\cos(m\pi)=\alpha(-1)^m$, and $\sin(s(\alpha-\theta))=\sin\bigl(-m\pi+\frac{m\pi\theta}\alpha\bigr)=(-1)^m\sin\frac{m\pi\theta}\alpha$. By CA1 the residue is
+\[\frac{(a/r)^{-m\pi/\alpha}}{-m\pi/\alpha}\cdot\frac{(-1)^m\sin(m\pi\theta/\alpha)}{\alpha(-1)^m}=-\frac1{m\pi}\Bigl(\frac ra\Bigr)^{m\pi/\alpha}\sin\frac{m\pi\theta}\alpha .\]
+\end{itemize}
+\paragraph{Outside, $r>a$.} Close to the right (clockwise, so each residue enters with a minus sign). The enclosed poles are $s=m\pi/\alpha$, $m\ge1$. Now $\sin(s(\alpha-\theta))=\sin\bigl(m\pi-\frac{m\pi\theta}\alpha\bigr)=-(-1)^m\sin\frac{m\pi\theta}\alpha$, and minus the residue is
+\[-\frac{(a/r)^{m\pi/\alpha}}{m\pi/\alpha}\cdot\frac{-(-1)^m\sin(m\pi\theta/\alpha)}{\alpha(-1)^m}=\frac1{m\pi}\Bigl(\frac ar\Bigr)^{m\pi/\alpha}\sin\frac{m\pi\theta}\alpha .\]
+\begin{result}[Wedge with step data]\label{res:C}
+\begin{align*}
+u&=\frac{\alpha-\theta}\alpha-\frac1\pi\sum_{m\ge1}\frac1m\Bigl(\frac ra\Bigr)^{m\pi/\alpha}\sin\frac{m\pi\theta}\alpha&&(r<a),\\
+u&=\frac1\pi\sum_{m\ge1}\frac1m\Bigl(\frac ar\Bigr)^{m\pi/\alpha}\sin\frac{m\pi\theta}\alpha&&(r>a).
+\end{align*}
+\end{result}
+\noindent At $\theta=0$ these give $1$ and $0$, and at $\theta=\alpha$ every term vanishes, as required.
+\paragraph{Closed form.} For $|z|<1$, $\sum_{m\ge1}z^m/m=-\log(1-z)$. Put $z=\varrho\,\ee^{\ii\phi}$ and take imaginary parts. Since $1-z=(1-\varrho\cos\phi)-\ii\varrho\sin\phi$ has positive real part,
+\[\sum_{m\ge1}\frac{\varrho^m}m\sin m\phi=-\arg(1-\varrho\ee^{\ii\phi})=\arctan\frac{\varrho\sin\phi}{1-\varrho\cos\phi}=:S(\varrho,\phi).\]
+With $\phi=\pi\theta/\alpha$, this gives $u=\frac{\alpha-\theta}\alpha-\frac1\pi S\bigl((r/a)^{\pi/\alpha},\phi\bigr)$ for $r<a$ and $u=\frac1\pi S\bigl((a/r)^{\pi/\alpha},\phi\bigr)$ for $r>a$.
+\paragraph{Agreement at $r=a$.} As $\varrho\to1$, $\frac{\sin\phi}{1-\cos\phi}=\cot\frac\phi2=\tan\bigl(\frac\pi2-\frac\phi2\bigr)$, so $S=\frac{\pi-\phi}2$ and $\frac1\pi S=\frac12-\frac\theta{2\alpha}$. The inner form gives $1-\frac\theta\alpha-\frac12+\frac\theta{2\alpha}$, which is the same.
+
+\subsection{What the poles say about corners}
+The pole nearest the strip controls the solution near the vertex. The constant $(\alpha-\theta)/\alpha$ is present because the data jump at the vertex. For data that vanish near the vertex, the leading term comes from $s=-\pi/\alpha$:
+\[u\approx C\,r^{\pi/\alpha}\sin\frac{\pi\theta}\alpha,\qquad|\nabla u|\sim r^{\pi/\alpha-1}\quad(r\to0).\]
+For $\alpha<\pi$ the exponent $\pi/\alpha-1$ is positive and the field near the vertex is weak. For a re-entrant corner, $\alpha>\pi$, it is negative and the gradient is unbounded. For a slit, $\alpha=2\pi$, the gradient grows like $r^{-1/2}$.
+
+\section{The general formula}\label{app:general}
+\subsection{Moving the operator onto the eigenfunction}
+Let $L\varphi=\lambda\varphi$ and $T[f](\lambda)=\int_a^bf\,\varphi\,w\dd x=\langle f,\varphi\rangle$. By \eqref{eq:lagint} with $u=f$ and $v=\varphi$,
+\begin{equation}\label{eq:multproof}
+T[Lf]=\langle Lf,\varphi\rangle=\langle f,L\varphi\rangle+\bigl[p(f\varphi'-f'\varphi)\bigr]_a^b=\lambda\,T[f]+\bigl[p(f\varphi'-f'\varphi)\bigr]_a^b .
+\end{equation}
+This is \eqref{eq:mult}. The boundary terms are zero or are the boundary data of the problem.
+
+\subsection{The Green's function}\label{app:green}
+Let $\varphi(x,\lambda)$ and $\psi(x,\lambda)$ solve $Ly=\lambda y$ and satisfy the conditions at $a$ and at $b$ respectively. By \eqref{eq:wron}, $pW$ with $W=\varphi\psi'-\varphi'\psi$ does not depend on $x$. Call it $pW(\lambda)$.
+\begin{result}[Green's function]\label{res:green}
+If $pW(\lambda)\ne0$, the solution of $(L-\lambda)u=f$ that satisfies both boundary conditions is $u(x)=\int_a^bG(x,\xi;\lambda)f(\xi)w(\xi)\dd\xi$, with $G$ given by \eqref{eq:G}.
+\end{result}
+\begin{proof}
+Let $I_1(x)=\int_a^x\varphi fw\dd\xi$ and $I_2(x)=\int_x^b\psi fw\dd\xi$, so $I_1'=\varphi fw$ and $I_2'=-\psi fw$. Try $u=A(\psi I_1+\varphi I_2)$ with a constant $A$.
+
+\emph{First derivative.}
+\[u'=A\bigl[\psi'I_1+\psi\varphi fw+\varphi'I_2-\varphi\psi fw\bigr]=A\bigl[\psi'I_1+\varphi'I_2\bigr].\]
+
+\emph{Second derivative.} Multiply by $p$ and differentiate:
+\begin{align*}
+(pu')'&=A\bigl[(p\psi')'I_1+p\psi'\varphi fw+(p\varphi')'I_2-p\varphi'\psi fw\bigr]\\
+&=A\bigl[(p\psi')'I_1+(p\varphi')'I_2+pW\,fw\bigr].
+\end{align*}
+
+\emph{Substitute.} By \eqref{eq:eig}, both solutions satisfy $(py')'=(q-\lambda w)y$. Therefore
+\begin{align*}
+w(L-\lambda)u&=-(pu')'+(q-\lambda w)u\\
+&=A\bigl[-(q-\lambda w)(\psi I_1+\varphi I_2)-pWfw+(q-\lambda w)(\psi I_1+\varphi I_2)\bigr]=-A\,pW\,fw .
+\end{align*}
+This equals $wf$ exactly when $A=-1/(pW)$. Writing $u$ as one integral over $\xi$, the factor of $f(\xi)w(\xi)$ is $A\,\psi(x)\varphi(\xi)$ for $\xi<x$ and $A\,\varphi(x)\psi(\xi)$ for $\xi>x$, which is \eqref{eq:G}.
+
+\emph{Boundary conditions.} As $x\to a$, $I_1\to0$ and $u$ behaves like $A\varphi I_2$, a multiple of $\varphi$. As $x\to b$, $I_2\to0$ and $u$ behaves like $A\psi I_1$, a multiple of $\psi$.
+\end{proof}
+Write $R(\lambda)f$ for this solution $u$. It is the resolvent $(L-\lambda)^{-1}$ applied to $f$. If an endpoint is singular, $\varphi$ or $\psi$ is chosen as the solution that is square-integrable near that end (with weight $w$), and the proof is unchanged.
+
+\subsection{Recovering \texorpdfstring{$f$}{f} by a contour integral}\label{app:contour}
+For large $|\lambda|$ away from the real axis, $(L-\lambda)u=f$ is dominated by $-\lambda u\approx f$, so $R(\lambda)f\approx-f/\lambda$. Integrate around a large counterclockwise circle $C$ and use $\oint\mathrm d\lambda/\lambda=2\pi\ii$:
+\begin{equation}\label{eq:circle}
+-\frac1{2\pi\ii}\oint_CR(\lambda)f\dd\lambda=\frac{f}{2\pi\ii}\oint_C\frac{\mathrm d\lambda}\lambda=f .
+\end{equation}
+This estimate is the main assumption of the method. It is justified in \cite{titchmarsh}. Since $L$ is self-adjoint, $R(\lambda)$ is analytic off the real axis, and $C$ can be shrunk onto the spectrum.
+
+\paragraph{Case 1: poles give a series.} On a bounded interval, $\varphi$ and $\psi$ can be chosen entire in $\lambda$, and the only singularities of $G$ are the zeros $\lambda_n$ of $pW(\lambda)$. At such a zero the two solutions are dependent, $\psi(x,\lambda_n)=c_n\varphi_n(x)$ with $\varphi_n(x)=\varphi(x,\lambda_n)$. So $\varphi_n$ satisfies both boundary conditions and $\lambda_n$ is an eigenvalue. By CA1,
+\[\Res_{\lambda_n}G=-\frac{c_n\,\varphi_n(x)\varphi_n(\xi)}{(pW)'(\lambda_n)} .\]
+To find $(pW)'(\lambda_n)$, use \eqref{eq:lagint} with $u=\psi(\cdot,\lambda)$ and $v=\varphi_n$:
+\[(\lambda-\lambda_n)\int_a^b\psi\,\varphi_n\,w\dd x=\bigl[p(\psi\varphi_n'-\psi'\varphi_n)\bigr]_a^b .\]
+At $b$ both functions satisfy the same condition, so the bracket is zero. At $a$, normalise $\varphi$ to have initial values that do not depend on $\lambda$. Then $\varphi_n$ and $\varphi(\cdot,\lambda)$ agree there to first order, and the bracket is $p(\psi\varphi'-\psi'\varphi)=-pW(\lambda)$. Hence
+\[(\lambda-\lambda_n)\int_a^b\psi\varphi_nw\dd x=0-\bigl(-pW(\lambda)\bigr)=pW(\lambda).\]
+Divide by $\lambda-\lambda_n$ and let $\lambda\to\lambda_n$. Since $pW(\lambda_n)=0$ and $\psi\to c_n\varphi_n$,
+\[c_n\|\varphi_n\|^2=(pW)'(\lambda_n),\qquad\|\varphi_n\|^2=\int_a^b\varphi_n^2w\dd x .\]
+So $\Res_{\lambda_n}G=-\varphi_n(x)\varphi_n(\xi)/\|\varphi_n\|^2$. By \eqref{eq:circle}, $f$ is minus the sum of the residues of $R(\lambda)f$:
+\begin{equation}\label{eq:eigenseries}
+f(x)=\sum_n\frac{\langle f,\varphi_n\rangle}{\|\varphi_n\|^2}\,\varphi_n(x).
+\end{equation}
+
+\paragraph{Case 2: a cut gives a transform.} On an unbounded interval, $\psi$ must decay at $b$. This choice usually involves $\sq$, so $G$ has a branch cut along the continuous spectrum, say $\lambda\ge0$. The counterclockwise circle, cut open at the positive real axis, starts just above the axis and ends just below it. By Cauchy's theorem it equals the path that comes in from $+\infty$ to $0$ along the upper lip and returns to $+\infty$ along the lower lip:
+\[\oint_CR\,f\dd\lambda=\int_\infty^0R(\lambda+\ii0)f\dd\lambda+\int_0^\infty R(\lambda-\ii0)f\dd\lambda=\int_0^\infty\bigl[R(\lambda-\ii0)-R(\lambda+\ii0)\bigr]f\dd\lambda .\]
+Insert this into \eqref{eq:circle}. The minus sign reverses the difference:
+\[f(x)=\frac1{2\pi\ii}\int_0^\infty\!\!\int_a^b\bigl[G(x,\xi;\lambda+\ii0)-G(x,\xi;\lambda-\ii0)\bigr]f(\xi)w(\xi)\dd\xi\dd\lambda .\]
+If both kinds of singularity occur, both contributions are added. This is \eqref{eq:general}.
+
+\subsection{Conventions for the classical cases}
+Write $G_\pm=G(\lambda\pm\ii0)$. Take $\Im\sq>0$ off the cut $\lambda\ge0$, and write $\lambda=k^2$ with $k>0$ on it. Just above the cut, $\lambda=k^2+\ii0$ and $\sq=k$. Just below, $\sq=-k$, because $\sqrt{k^2-\ii0}=\pm(k-\ii0)$ and only the lower sign has positive imaginary part. Along the cut $\mathrm d\lambda=2k\dd k$.
+
+\subsection{The Fourier sine transform}
+\emph{Step 1.} $-y''=\lambda y$ on $(0,\infty)$ with $y(0)=0$, so $p=1$, $q=0$, $w=1$.
+
+\emph{Step 2.} The solutions are $\ee^{\pm\ii\sq x}$, and $|\ee^{\ii\sq x}|=\ee^{-x\Im\sq}$ decays. The condition $\varphi(0)=0$ with $\varphi'(0)=1$ gives $\varphi=\sin(\sq x)/\sq$, and decay at infinity gives $\psi=\ee^{\ii\sq x}$.
+
+\emph{Step 3.} $\varphi\psi'=\ii\sin(\sq x)\,\ee^{\ii\sq x}$ and $\varphi'\psi=\cos(\sq x)\,\ee^{\ii\sq x}$. So
+\[W=-\bigl[\cos(\sq x)-\ii\sin(\sq x)\bigr]\ee^{\ii\sq x}=-\ee^{-\ii\sq x}\ee^{\ii\sq x}=-1,\qquad pW=-1 .\]
+It never vanishes, so there are no eigenvalues, and $G=\frac{\sin(\sq x_<)}{\sq}\ee^{\ii\sq x_>}$.
+
+\emph{Step 4.} Since $\frac{\sin(-kx)}{-k}=\frac{\sin kx}k$,
+\[G_+-G_-=\frac{\sin kx_<}k\bigl(\ee^{\ii kx_>}-\ee^{-\ii kx_>}\bigr)=\frac{2\ii}k\sin kx_<\sin kx_>=\frac{2\ii}k\sin kx\,\sin k\xi .\]
+
+\emph{Step 5.} Insert into \eqref{eq:general} with $\mathrm d\lambda=2k\dd k$:
+\[f(x)=\frac1{2\pi\ii}\int_0^\infty\frac{2\ii}k\sin(kx)\Bigl[\int_0^\infty f(\xi)\sin(k\xi)\dd\xi\Bigr]2k\dd k=\frac2\pi\int_0^\infty F_s(k)\sin(kx)\dd k,\]
+which is \eqref{eq:sine}.
+
+\subsection{The exponential Fourier transform}
+\emph{Step 1.} $-y''=\lambda y$ on $(-\infty,\infty)$: $p=1$, $q=0$, $w=1$. Both ends are singular.
+
+\emph{Step 2.} $|\ee^{-\ii\sq x}|=\ee^{x\Im\sq}$ decays as $x\to-\infty$, so $\varphi=\ee^{-\ii\sq x}$ and $\psi=\ee^{\ii\sq x}$.
+
+\emph{Step 3.} $W=\varphi\psi'-\varphi'\psi=\ii\sq+\ii\sq=2\ii\sq$, so $pW=2\ii\sq$. With $x_>-x_<=|x-\xi|$ and $-\frac1{2\ii}=\frac\ii2$,
+\[G=-\frac{\ee^{\ii\sq(x_>-x_<)}}{2\ii\sq}=\frac{\ii}{2\sq}\,\ee^{\ii\sq|x-\xi|}.\]
+
+\emph{Step 4.} $G_+=\frac\ii{2k}\ee^{\ii k|x-\xi|}$ and $G_-=-\frac{\ii}{2k}\ee^{-\ii k|x-\xi|}$, so
+\[G_+-G_-=\frac\ii{2k}\bigl(\ee^{\ii k|x-\xi|}+\ee^{-\ii k|x-\xi|}\bigr)=\frac\ii k\cos(k(x-\xi)).\]
+
+\emph{Step 5.}
+\[f(x)=\frac1{2\pi\ii}\int_0^\infty\!\!\int_{-\infty}^\infty\frac\ii k\cos(k(x-\xi))f(\xi)\dd\xi\,2k\dd k=\frac1\pi\int_0^\infty\!\!\int_{-\infty}^\infty\cos(k(x-\xi))f(\xi)\dd\xi\dd k .\]
+The inner integral is even in $k$, so $\frac1\pi\int_0^\infty=\frac1{2\pi}\int_{-\infty}^\infty$. The corresponding integral with $\ii\sin(k(x-\xi))$ is odd in $k$ and equals zero. Adding it turns the cosine into an exponential:
+\[f(x)=\frac1{2\pi}\int_{-\infty}^\infty\ee^{\ii kx}\Bigl[\int_{-\infty}^\infty f(\xi)\ee^{-\ii k\xi}\dd\xi\Bigr]\mathrm dk,\]
+which is \eqref{eq:fourier}. The Laplace transform follows from this pair, as shown in Appendix~\ref{app:ftol}. It is not itself an expansion in eigenfunctions of a self-adjoint operator in $t$.
+
+\subsection{The Hankel transform}
+This derivation does not use the large-$x$ form and holds for real $\nu\ge0$.
+
+\emph{Step 1.} $-B_\nu y=\lambda y$. Multiplied by $-r^2$, it is $r^2y''+ry'+(\lambda r^2-\nu^2)y=0$, Bessel's equation in the variable $\sq\,r$. Here $p=r$, $q=\nu^2/r$, $w=r$.
+
+\emph{Step 2.} At $r=0$, $Y_\nu$ is unbounded, so $\varphi=J_\nu(\sq r)$. At infinity, $\Im\sq>0$ and $H^{(1)}_\nu$ decays (Q1), so $\psi=H^{(1)}_\nu(\sq r)$.
+
+\emph{Step 3.} Let $z=\sq\,r$, so $\frac{\mathrm d}{\mathrm dr}=\sq\frac{\mathrm d}{\mathrm dz}$. In the Wronskian of $J_\nu$ and $J_\nu+\ii Y_\nu$ the $J_\nu J_\nu'$ terms cancel, and \eqref{eq:WJY} gives
+\[W=\sq\cdot\ii\bigl(J_\nu Y_\nu'-J_\nu'Y_\nu\bigr)(z)=\sq\cdot\frac{2\ii}{\pi\sq\,r}=\frac{2\ii}{\pi r},\qquad pW=\frac{2\ii}\pi .\]
+With $-\frac{\pi}{2\ii}=\frac{\ii\pi}2$, $G=\frac{\ii\pi}2J_\nu(\sq r_<)H^{(1)}_\nu(\sq r_>)$.
+
+\emph{Step 4.} Below the cut $\sq=-k$, reached through the upper half-plane, so $-k=k\ee^{\ii\pi}$. By \eqref{eq:Jcont} and \eqref{eq:Hcont},
+\[J_\nu(kr_<\ee^{\ii\pi})\,H^{(1)}_\nu(kr_>\ee^{\ii\pi})=\ee^{\ii\nu\pi}J_\nu(kr_<)\cdot\bigl(-\ee^{-\ii\nu\pi}\bigr)H^{(2)}_\nu(kr_>)=-J_\nu(kr_<)H^{(2)}_\nu(kr_>).\]
+Therefore
+\[G_+-G_-=\frac{\ii\pi}2J_\nu(kr_<)\bigl[H_\nu^{(1)}+H^{(2)}_\nu\bigr](kr_>)=\frac{\ii\pi}2J_\nu(kr_<)\cdot2J_\nu(kr_>)=\ii\pi J_\nu(kr)J_\nu(kr').\]
+
+\emph{Step 5.} With $w(r')=r'$ and $\mathrm d\lambda=2k\dd k$,
+\[f(r)=\frac1{2\pi\ii}\int_0^\infty\ii\pi J_\nu(kr)\Bigl[\int_0^\infty f(r')J_\nu(kr')\,r'\dd r'\Bigr]2k\dd k=\int_0^\infty F(k)J_\nu(kr)\,k\dd k,\]
+which is \eqref{eq:hankel}, now for real $\nu\ge0$.
+
+\subsection{The Mellin transform}
+\emph{Step 1.} $-(r\dx r)^2y=\lambda y$, that is $r^2y''+ry'+\lambda y=0$ on $(0,\infty)$, with $p=r$, $q=0$, $w=1/r$. Both ends are singular.
+
+\emph{Step 2.} Try $y=r^m$: $m(m-1)+m+\lambda=m^2+\lambda=0$, so $m=\pm\ii\sq$. Since $|r^{\ii\sq}|=r^{-\Im\sq}$ tends to $0$ at infinity and $|r^{-\ii\sq}|=r^{\Im\sq}$ tends to $0$ at the origin, $\varphi=r^{-\ii\sq}$ and $\psi=r^{\ii\sq}$. Both are square-integrable with weight $1/r$ at their own ends.
+
+\emph{Step 3.} $W=r^{-\ii\sq}\,\ii\sq\,r^{\ii\sq-1}+\ii\sq\,r^{-\ii\sq-1}\,r^{\ii\sq}=\frac{2\ii\sq}r$, so $pW=2\ii\sq$ and
+\[G=-\frac{r_<^{-\ii\sq}r_>^{\ii\sq}}{2\ii\sq}=\frac\ii{2\sq}\Bigl(\frac{r_>}{r_<}\Bigr)^{\ii\sq}.\]
+
+\emph{Step 4.} Write $\lambda=\tau^2$ and $\varrho=r_>/r_<$. Then
+\[G_+-G_-=\frac\ii{2\tau}\bigl(\varrho^{\ii\tau}+\varrho^{-\ii\tau}\bigr)=\frac\ii\tau\cos(\tau\ln\varrho)=\frac\ii\tau\cos\Bigl(\tau\ln\frac r{r'}\Bigr),\]
+because the cosine is even.
+
+\emph{Step 5.} With $\mathrm d\lambda=2\tau\dd\tau$ and $w(r')=1/r'$, and the same even/odd argument as for the exponential Fourier transform,
+\[f(r)=\frac1\pi\int_0^\infty\!\!\int_0^\infty\cos\Bigl(\tau\ln\frac r{r'}\Bigr)f(r')\frac{\mathrm dr'}{r'}\dd\tau=\frac1{2\pi}\int_{-\infty}^\infty r^{\ii\tau}\Bigl[\int_0^\infty f(r')\,r'^{-\ii\tau-1}\dd r'\Bigr]\mathrm d\tau .\]
+Put $s=-\ii\tau$. Then $r^{\ii\tau}=r^{-s}$, the bracket is $F(s)$, and $\mathrm d\tau=\ii\dd s$. As $\tau$ goes from $-\infty$ to $\infty$, $s$ goes from $+\ii\infty$ to $-\ii\infty$. Reversing the direction gives a minus sign, and $-\ii/2\pi=1/2\pi\ii$:
+\[f(r)=\frac{\ii}{2\pi}\int_{\ii\infty}^{-\ii\infty}F(s)r^{-s}\dd s=\frac1{2\pi\ii}\int_{-\ii\infty}^{\ii\infty}F(s)\,r^{-s}\dd s .\]
+This is \eqref{eq:mellin} on the line $\Re s=0$. For a general line, apply it to $g(r)=r^cf(r)$, whose transform is $F(s+c)$. With $\sigma=s+c$,
+\[r^cf(r)=\frac1{2\pi\ii}\int_{c-\ii\infty}^{c+\ii\infty}F(\sigma)\,r^{-\sigma+c}\dd\sigma,\]
+and dividing by $r^c$ gives \eqref{eq:mellin}.

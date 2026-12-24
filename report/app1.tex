@@ -1,0 +1,361 @@
+\section*{Guide to the appendices}
+\addcontentsline{toc}{section}{Guide to the appendices}
+The appendices contain the complete derivations. Appendix~\ref{app:facts} collects the background, and Appendix~\ref{app:integrals} evaluates the integrals that are needed later. Appendices~\ref{app:fourier}--\ref{app:mellin} derive the classical transforms and solve Problems A, B and C. Appendix~\ref{app:general} proves the general formula \eqref{eq:general} and recovers the classical transforms from it. Appendices~\ref{app:kl} and~\ref{app:mf} solve Problems D and E. Appendix~\ref{app:num} describes the numerical checks. Throughout, $\ii$ is the imaginary unit and a prime denotes a derivative with respect to the main variable.
+
+\section{Background}\label{app:facts}
+\subsection{Lagrange's identity and its consequences}\label{app:lagrange}
+Let $L$ be the operator \eqref{eq:SL}, with $p>0$ and $w>0$ on $(a,b)$. The eigenvalue problem $Ly=\lambda y$, written out, is
+\begin{equation}\label{eq:eig}
+-(p\,y')'+q\,y=\lambda\,w\,y .
+\end{equation}
+\paragraph{Lagrange's identity.} For twice-differentiable $u$ and $v$,
+\begin{equation}\label{eq:lag}
+w\,(v\,Lu-u\,Lv)=\dx{x}\bigl[p\,(u\,v'-u'\,v)\bigr].
+\end{equation}
+\begin{proof}
+Multiply the definition of $L$ by $w$: $w\,Lu=-(pu')'+qu$ and $w\,Lv=-(pv')'+qv$. Then
+\begin{align*}
+w(v\,Lu-u\,Lv)&=v\bigl[-(pu')'+qu\bigr]-u\bigl[-(pv')'+qv\bigr]\\
+&=-(pu')'v+(pv')'u+\underbrace{(quv-quv)}_{=0}.
+\end{align*}
+For the right-hand side, write $p(uv'-u'v)=u\,(pv')-v\,(pu')$ and use the product rule on each term:
+\begin{align*}
+\dx{x}\bigl[u(pv')-v(pu')\bigr]&=u'(pv')+u(pv')'-v'(pu')-v(pu')'\\
+&=u(pv')'-v(pu')',
+\end{align*}
+because $u'(pv')$ and $v'(pu')$ are both equal to $p\,u'v'$ and cancel. The two sides agree.
+\end{proof}
+\paragraph{Integrated form.} Integrating \eqref{eq:lag} over $(a,b)$ gives
+\begin{equation}\label{eq:lagint}
+\langle Lu,v\rangle-\langle u,Lv\rangle=\Bigl[p\,(u\,v'-u'\,v)\Bigr]_a^b .
+\end{equation}
+When the boundary conditions make the bracket vanish, $\langle Lu,v\rangle=\langle u,Lv\rangle$, and $L$ is called self-adjoint.
+\paragraph{Orthogonality.} Let $Lu=\lambda u$ and $Lv=\mu v$ with $\lambda\ne\mu$, and let the bracket vanish. Then
+\[0=\langle Lu,v\rangle-\langle u,Lv\rangle=\lambda\langle u,v\rangle-\mu\langle u,v\rangle=(\lambda-\mu)\langle u,v\rangle,\]
+so $\langle u,v\rangle=0$.
+\paragraph{The Wronskian.} Let $u$ and $v$ solve $Ly=\lambda y$ with the same $\lambda$, and set $W=uv'-u'v$. The left side of \eqref{eq:lag} is $w(\lambda uv-\lambda uv)=0$, so $\dx{x}[pW]=0$ and
+\begin{equation}\label{eq:wron}
+p(x)\,W(x)=\text{constant}.
+\end{equation}
+The solutions are linearly dependent exactly when this constant is zero.
+
+\subsection{Why an eigenbasis turns derivatives into multiplication}\label{app:diag}
+Consider the ODE system $\mathbf u'(t)=A\mathbf u(t)$ with $A$ a symmetric matrix. The equations are coupled. Expand $\mathbf u=\sum_nc_n(t)\mathbf v_n$ in eigenvectors, $A\mathbf v_n=\lambda_n\mathbf v_n$. Then
+\[\sum_nc_n'\,\mathbf v_n=A\sum_nc_n\mathbf v_n=\sum_n\lambda_nc_n\,\mathbf v_n .\]
+The $\mathbf v_n$ are linearly independent, so $c_n'=\lambda_nc_n$ for each $n$, and $c_n(t)=c_n(0)\ee^{\lambda_nt}$. The coupled system has become separate scalar equations.
+
+The same happens in $u_t=\kappa u_{xx}$ on $[0,L]$ with $u=0$ at both ends. Put $u=\sum_nc_n(t)\sin(n\pi x/L)$. Since $\partial_{xx}\sin(n\pi x/L)=-(n\pi/L)^2\sin(n\pi x/L)$, matching coefficients gives $c_n'=-\kappa(n\pi/L)^2c_n$. A transform is the same change of basis when the index $n$ becomes a continuous variable.
+
+\subsection{Tools from complex analysis}\label{app:complex}
+\begin{description}[leftmargin=2.4em,style=nextline]
+\item[CA1. Cauchy's theorem and the residue theorem.] The integral of an analytic function around a closed contour is zero. If the function has isolated poles inside a counterclockwise contour, the integral is $2\pi\ii$ times the sum of the residues. If $h$ has a simple zero at $z_0$ and $g$ is analytic there, then
+\[\Res_{z_0}\frac gh=\lim_{z\to z_0}(z-z_0)\frac{g(z)}{h(z)}=\lim_{z\to z_0}\frac{g(z)}{\bigl(h(z)-h(z_0)\bigr)/(z-z_0)}=\frac{g(z_0)}{h'(z_0)} .\]
+\item[CA2. Jordan's lemma.] If $|F(s)|\to0$ uniformly on arcs $|s|=R\to\infty$ in the left half-plane, then $\int F(s)\ee^{st}\dd s\to0$ along those arcs for every $t>0$. The same holds in the right half-plane for $t<0$, and in the upper half-plane for $F(z)\ee^{\ii tz}$ with $t>0$. If the arc continues to a fixed line $\Re s=\gamma>0$, the extra pieces have bounded length and $|\ee^{st}|\le\ee^{\gamma t}$ on them, so their contribution also tends to zero.
+\item[CA3. Branches of the square root.] $\sqrt s$ is analytic in the plane cut along a ray from $0$, and its values on the two sides of the cut differ by a sign.
+\end{description}
+
+\subsection{Bessel functions}\label{app:besselfacts}
+\paragraph{BF1. Series and recurrences.} The function
+\begin{equation}\label{eq:Jseries}
+J_\nu(x)=\sum_{m\ge0}\frac{(-1)^m}{m!\,\Gamma(m+\nu+1)}\Bigl(\frac x2\Bigr)^{2m+\nu}
+\end{equation}
+solves $x^2y''+xy'+(x^2-\nu^2)y=0$. It satisfies
+\begin{equation}\label{eq:Jrec}
+J_\nu'(x)=\frac\nu xJ_\nu(x)-J_{\nu+1}(x),\qquad (xJ_1)'=xJ_0 .
+\end{equation}
+\begin{proof}
+For the first identity, multiply \eqref{eq:Jseries} by $x^{-\nu}$ and differentiate. The term $m=0$ is constant and drops out:
+\begin{align*}
+\dx x\bigl[x^{-\nu}J_\nu\bigr]&=\sum_{m\ge1}\frac{(-1)^m\,2m\,x^{2m-1}}{m!\,\Gamma(m+\nu+1)\,2^{2m+\nu}}
+=\sum_{j\ge0}\frac{(-1)^{j+1}x^{2j+1}}{j!\,\Gamma(j+\nu+2)\,2^{2j+\nu+1}}=-x^{-\nu}J_{\nu+1},
+\end{align*}
+with $m=j+1$. The product rule on the left gives $x^{-\nu}J_\nu'-\nu x^{-\nu-1}J_\nu=-x^{-\nu}J_{\nu+1}$. Multiply by $x^\nu$.
+
+For the second, $xJ_1=\sum_m\frac{(-1)^m}{m!\,(m+1)!}\frac{x^{2m+2}}{2^{2m+1}}$. Differentiating, $\frac{2m+2}{(m+1)!\,2^{2m+1}}=\frac{1}{m!\,2^{2m}}$, so $(xJ_1)'=\sum_m\frac{(-1)^m}{(m!)^2}\frac{x^{2m+1}}{2^{2m}}=xJ_0$.
+\end{proof}
+
+\paragraph{BF2. The Wronskian of $J_\nu$ and $J_{-\nu}$.} For non-integer $\nu$,
+\begin{equation}\label{eq:WJJ}
+J_\nu J_{-\nu}'-J_\nu'J_{-\nu}=-\frac{2\sin(\nu\pi)}{\pi x}.
+\end{equation}
+\begin{proof}
+Bessel's equation has $p=x$, so by \eqref{eq:wron} $x$ times the Wronskian is constant, and we may evaluate it as $x\to0$. The leading terms are $J_{\pm\nu}\approx(x/2)^{\pm\nu}/\Gamma(1\pm\nu)$. Hence
+\[x\,(J_\nu J_{-\nu}'-J_\nu'J_{-\nu})\to\frac{-\nu-\nu}{\Gamma(1+\nu)\Gamma(1-\nu)}=-\frac{2\sin(\nu\pi)}{\pi},\]
+using $\Gamma(1+\nu)\Gamma(1-\nu)=\nu\pi/\sin(\nu\pi)$.
+\end{proof}
+
+\paragraph{BF3. Second kind and Hankel functions.} For non-integer $\nu$ (integer orders are limits), define
+\[Y_\nu=\frac{\cos(\nu\pi)J_\nu-J_{-\nu}}{\sin(\nu\pi)},\qquad H^{(1)}_\nu=J_\nu+\ii Y_\nu,\qquad H^{(2)}_\nu=J_\nu-\ii Y_\nu .\]
+Adding the last two gives $J_\nu=\frac12\bigl(H^{(1)}_\nu+H^{(2)}_\nu\bigr)$. In the Wronskian of $J_\nu$ and $Y_\nu$ the $\cos(\nu\pi)J_\nu$ part cancels, so \eqref{eq:WJJ} gives
+\begin{equation}\label{eq:WJY}
+J_\nu Y_\nu'-J_\nu'Y_\nu=-\frac{J_\nu J_{-\nu}'-J_\nu'J_{-\nu}}{\sin(\nu\pi)}=\frac{2}{\pi x}.
+\end{equation}
+Substituting the definition of $Y_\nu$ into $H^{(1)}_\nu$ and $H_\nu^{(2)}$, and using $\sin\nu\pi\pm\ii\cos\nu\pi=\pm\ii\,\ee^{\mp\ii\nu\pi}$, gives
+\begin{equation}\label{eq:Hdef}
+H^{(1)}_\nu=\frac{J_{-\nu}-\ee^{-\ii\nu\pi}J_\nu}{\ii\sin(\nu\pi)},\qquad H^{(2)}_\nu=\frac{J_{-\nu}-\ee^{\ii\nu\pi}J_\nu}{-\ii\sin(\nu\pi)} .
+\end{equation}
+
+\paragraph{BF4. Continuation to the negative axis.} Replace $x$ by $z\ee^{\ii\pi}$ in \eqref{eq:Jseries}. Even powers of $\ee^{\ii\pi}$ equal $1$, so
+\begin{equation}\label{eq:Jcont}
+J_{\nu}(z\ee^{\ii\pi})=\ee^{\ii\nu\pi}J_\nu(z),\qquad J_{-\nu}(z\ee^{\ii\pi})=\ee^{-\ii\nu\pi}J_{-\nu}(z).
+\end{equation}
+Insert this into the first formula of \eqref{eq:Hdef}:
+\begin{equation}\label{eq:Hcont}
+H^{(1)}_\nu(z\ee^{\ii\pi})=\frac{\ee^{-\ii\nu\pi}J_{-\nu}(z)-J_\nu(z)}{\ii\sin(\nu\pi)}=\ee^{-\ii\nu\pi}\,\frac{J_{-\nu}(z)-\ee^{\ii\nu\pi}J_\nu(z)}{\ii\sin(\nu\pi)}=-\ee^{-\ii\nu\pi}H^{(2)}_\nu(z).
+\end{equation}
+
+\paragraph{BF5. Modified Bessel functions.} The functions
+\begin{equation}\label{eq:IK}
+I_\nu(x)=\sum_{m\ge0}\frac{1}{m!\,\Gamma(m+\nu+1)}\Bigl(\frac x2\Bigr)^{2m+\nu},\qquad K_\nu(x)=\frac\pi2\,\frac{I_{-\nu}(x)-I_\nu(x)}{\sin(\nu\pi)}
+\end{equation}
+solve $x^2y''+xy'-(x^2+\nu^2)y=0$. Changing $\nu$ to $-\nu$ changes the sign of both numerator and denominator, so $K_{-\nu}=K_\nu$. Their Wronskian is
+\begin{equation}\label{eq:WIK}
+I_\nu K_\nu'-I_\nu'K_\nu=-\frac1x .
+\end{equation}
+\begin{proof}
+The $I_\nu$ part of $K_\nu$ cancels, leaving $\frac{\pi}{2\sin\nu\pi}(I_\nu I_{-\nu}'-I_\nu'I_{-\nu})$. Again $p=x$, so $x$ times this is constant. The leading terms at $x\to0$ are the same as for $J_{\pm\nu}$, so $x(I_\nu I_{-\nu}'-I_\nu'I_{-\nu})=-2\sin(\nu\pi)/\pi$. The product is $-1$.
+\end{proof}
+
+\subsection{Facts quoted from the literature}\label{app:quoted}
+The following standard facts are used without proof.
+\begin{description}[leftmargin=2.4em,style=nextline]
+\item[Q1. Decay at infinity.] $K_\nu(x)$ decays like $\ee^{-x}/\sqrt x$ as $x\to\infty$, and $H^{(1)}_\nu(z)$ decays exponentially as $|z|\to\infty$ along a ray with $0<\arg z<\pi$. See \cite{watson} and \cite[Ch.~10]{dlmf}.
+\item[Q2. Legendre functions.] For $x>1$, the equation $(1-x^2)y''-2xy'+\nu(\nu+1)y=0$ has a solution $P_\nu$ with $P_\nu(1)=1$, and a solution $Q_\nu$ that behaves like a multiple of $x^{-\nu-1}$ as $x\to\infty$. They satisfy
+\begin{gather}
+P_\nu=P_{-\nu-1},\qquad P_\nu Q_\nu'-P_\nu'Q_\nu=\frac{1}{1-x^2},\label{eq:legW}\\
+Q_\nu-Q_{-\nu-1}=\pi\cot(\nu\pi)\,P_\nu .\label{eq:legconn}
+\end{gather}
+See \cite{lebedev} and \cite[Ch.~14]{dlmf}.
+\item[Q3. Mehler's integral.] For real $\tau$ and $\eta>0$,
+\begin{equation}\label{eq:mehlerint}
+\Pc(\cosh\eta)=\frac{\sqrt2}{\pi}\int_0^\eta\frac{\cos(\tau t)}{\sqrt{\cosh\eta-\cosh t}}\dd t .
+\end{equation}
+In particular, $\Pc$ is real. See \cite{lebedev} and \cite[Ch.~14]{dlmf}.
+\end{description}
+As a safeguard against differences in convention between sources, \eqref{eq:Hcont}, \eqref{eq:legW}, \eqref{eq:legconn} and \eqref{eq:mehlerint} were also checked numerically with mpmath at sample points. The largest error was $4\times10^{-21}$.
+
+\section{Integrals used in the derivations}\label{app:integrals}
+\subsection{The Gaussian integral}\label{app:gauss}
+\textbf{Claim.} $\displaystyle\int_{-\infty}^\infty\ee^{-ak^2}\dd k=\sqrt{\frac\pi a}$ for $a>0$. In particular $\int_0^\infty\ee^{-x^2}\dd x=\frac{\sqrt\pi}2$.
+\begin{proof}
+Let $I=\int_{-\infty}^\infty\ee^{-x^2}\dd x$. Then $I^2=\iint\ee^{-(x^2+y^2)}\dd x\dd y$ over the whole plane. In polar coordinates,
+\[I^2=\int_0^{2\pi}\!\!\int_0^\infty\ee^{-r^2}r\dd r\dd\theta=2\pi\Bigl[-\tfrac12\ee^{-r^2}\Bigr]_0^\infty=2\pi\cdot\tfrac12=\pi .\]
+Since $I>0$, $I=\sqrt\pi$. The integrand is even, so half the line gives $\sqrt\pi/2$. For general $a$, substitute $x=\sqrt a\,k$, $\mathrm dx=\sqrt a\dd k$.
+\end{proof}
+
+\subsection{The Dirichlet integral}\label{app:dirichlet}
+\textbf{Claim.} $\displaystyle\int_0^\infty\frac{\sin kx}{k}\dd k=\frac\pi2$ for $x>0$.
+\begin{proof}
+Substituting $kx\to k$ leaves $\mathrm dk/k$ unchanged and reduces the claim to $x=1$. Integrate $\ee^{\ii z}/z$ around the contour of Figure~\ref{fig:fcont}(a): $[\varepsilon,R]$, the upper semicircle $|z|=R$, $[-R,-\varepsilon]$, and the small upper semicircle $|z|=\varepsilon$ traversed clockwise. The only singularity, $z=0$, is outside, so the total is zero.
+\begin{itemize}
+\item \emph{Large arc.} Since $|1/z|=1/R\to0$, it vanishes by Jordan's lemma (CA2).
+\item \emph{Small arc.} Put $z=\varepsilon\ee^{\ii\phi}$, $\mathrm dz=\ii z\dd\phi$, with $\phi$ from $\pi$ to $0$:
+$\displaystyle\int_\pi^0\ee^{\ii\varepsilon\ee^{\ii\phi}}\ii\dd\phi\to-\ii\pi$ as $\varepsilon\to0$.
+\item \emph{Straight pieces.} On $[-R,-\varepsilon]$ put $z=-k$. That piece becomes $-\int_\varepsilon^R\frac{\ee^{-\ii k}}{k}\dd k$. Adding the piece on $[\varepsilon,R]$ gives
+$\displaystyle\int_\varepsilon^R\frac{\ee^{\ii k}-\ee^{-\ii k}}{k}\dd k=2\ii\int_\varepsilon^R\frac{\sin k}{k}\dd k$.
+\end{itemize}
+In the limit, $2\ii\int_0^\infty\frac{\sin k}k\dd k-\ii\pi=0$, which is the claim.
+\end{proof}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\textwidth]{fourier-contours}
+\caption{Contours for the Fourier case. (a) The indented semicircle for the Dirichlet integral. (b) The rectangle that shifts the line of integration of the Gaussian down by $x/2a$.}\label{fig:fcont}
+\end{figure}
+
+\subsection{The Gaussian cosine integral}\label{app:gausscos}
+\textbf{Claim.} $\displaystyle\int_0^\infty\ee^{-ak^2}\cos(kx)\dd k=\frac12\sqrt{\frac\pi a}\,\ee^{-x^2/4a}$ for $a>0$.
+\begin{proof}
+The integrand is even in $k$, and $\ee^{-ak^2}\sin(kx)$ is odd, so the integral equals
+\[\frac12\int_{-\infty}^\infty\ee^{-ak^2+\ii kx}\dd k .\]
+Complete the square:
+\[-a\Bigl(k-\frac{\ii x}{2a}\Bigr)^2=-ak^2+\ii kx+\frac{x^2}{4a}\quad\Longrightarrow\quad-ak^2+\ii kx=-a\Bigl(k-\frac{\ii x}{2a}\Bigr)^2-\frac{x^2}{4a}.\]
+So we need $\int\ee^{-az^2}\dd z$ along the horizontal line $\Im z=-x/2a$. Integrate $\ee^{-az^2}$ around the rectangle with corners $\pm R$ and $\pm R-\ii x/2a$ (Figure~\ref{fig:fcont}(b)). The function is entire, so the total is zero. On a vertical side $z=\pm R-\ii y$ with $0\le y\le x/2a$, so
+\[\abs{\ee^{-az^2}}=\ee^{-a(R^2-y^2)}\le\ee^{-aR^2}\ee^{x^2/4a}\to0 .\]
+The two horizontal lines therefore give the same integral, which is $\sqrt{\pi/a}$ by Appendix~\ref{app:gauss}. Multiply by $\frac12\ee^{-x^2/4a}$.
+\end{proof}
+
+\subsection{The error-function integral}\label{app:erfint}
+Define $\displaystyle\erf(z)=\frac{2}{\sqrt\pi}\int_0^z\ee^{-\eta^2}\dd\eta$ and $\erfc(z)=1-\erf(z)$. By Appendix~\ref{app:gauss}, $\erf(\infty)=1$.
+
+\noindent\textbf{Claim.} $\displaystyle I(x)=\int_0^\infty\ee^{-ak^2}\frac{\sin kx}k\dd k=\frac\pi2\erf\Bigl(\frac{x}{2\sqrt a}\Bigr)$ for $a>0$.
+\begin{proof}
+Differentiate under the integral sign and use Appendix~\ref{app:gausscos}:
+\[I'(x)=\int_0^\infty\ee^{-ak^2}\cos(kx)\dd k=\frac12\sqrt{\frac\pi a}\,\ee^{-x^2/4a},\qquad I(0)=0 .\]
+Integrate from $0$ to $x$ and substitute $\xi=2\sqrt a\,\eta$, $\mathrm d\xi=2\sqrt a\dd\eta$:
+\[I(x)=\frac12\sqrt{\frac\pi a}\int_0^x\ee^{-\xi^2/4a}\dd\xi=\sqrt\pi\int_0^{x/2\sqrt a}\ee^{-\eta^2}\dd\eta=\sqrt\pi\cdot\frac{\sqrt\pi}{2}\erf\Bigl(\frac{x}{2\sqrt a}\Bigr).\qedhere\]
+\end{proof}
+
+\subsection{The Bessel generating function and Bessel's integral}\label{app:besselint}
+\textbf{Claim.} For integer $n$, $\displaystyle J_n(x)=\frac1\pi\int_0^\pi\cos(x\sin\theta-n\theta)\dd\theta$.
+\begin{proof}
+\emph{Step 1: generating function.} Multiply the two exponential series
+\[\ee^{zt/2}=\sum_{a\ge0}\frac{(z/2)^a}{a!}t^a,\qquad\ee^{-z/(2t)}=\sum_{b\ge0}\frac{(-1)^b(z/2)^b}{b!}t^{-b}.\]
+For $n\ge0$, the coefficient of $t^n$ collects the terms with $a=n+b$:
+\[\sum_{b\ge0}\frac{(-1)^b}{b!\,(n+b)!}\Bigl(\frac z2\Bigr)^{n+2b}=J_n(z),\]
+which is \eqref{eq:Jseries} with $\Gamma(n+b+1)=(n+b)!$. The product $\ee^{\frac z2(t-1/t)}$ is unchanged by $t\to-1/t$. That replacement turns $t^n$ into $(-1)^nt^{-n}$, so the coefficient of $t^{-n}$ is $(-1)^nJ_n$, which is $J_{-n}$. Hence
+\[\ee^{\frac z2(t-1/t)}=\sum_{n=-\infty}^\infty J_n(z)\,t^n .\]
+\emph{Step 2: a Fourier series.} Put $t=\ee^{\ii\theta}$. Then $\frac12(t-1/t)=\ii\sin\theta$ and
+$\ee^{\ii x\sin\theta}=\sum_mJ_m(x)\ee^{\ii m\theta}$.
+Multiply by $\ee^{-\ii n\theta}$ and integrate over $[-\pi,\pi]$. Only $m=n$ survives, and it gives $2\pi J_n(x)$:
+\[J_n(x)=\frac1{2\pi}\int_{-\pi}^\pi\ee^{\ii(x\sin\theta-n\theta)}\dd\theta .\]
+The imaginary part $\sin(x\sin\theta-n\theta)$ is odd in $\theta$ and integrates to zero. The real part is even, so the integral over $[-\pi,\pi]$ is twice that over $[0,\pi]$.
+\end{proof}
+
+\subsection{The Gaussian--Bessel integral}\label{app:gaussbessel}
+\textbf{Claim.} $\displaystyle\int_0^\infty\ee^{-\alpha r^2}J_0(kr)\,r\dd r=\frac1{2\alpha}\,\ee^{-k^2/4\alpha}$ for $\alpha>0$.
+\begin{proof}
+First, with $v=\alpha r^2$, $\mathrm dv=2\alpha r\dd r$:
+\[\int_0^\infty\ee^{-\alpha r^2}r^{2m+1}\dd r=\frac{1}{2\alpha}\int_0^\infty\ee^{-v}\Bigl(\frac v\alpha\Bigr)^m\dd v=\frac{m!}{2\alpha^{m+1}} .\]
+Insert the series $J_0(kr)=\sum_m\frac{(-1)^m}{(m!)^2}(k/2)^{2m}r^{2m}$ and integrate term by term:
+\[\sum_{m\ge0}\frac{(-1)^m}{(m!)^2}\Bigl(\frac k2\Bigr)^{2m}\frac{m!}{2\alpha^{m+1}}=\frac1{2\alpha}\sum_{m\ge0}\frac1{m!}\Bigl(-\frac{k^2}{4\alpha}\Bigr)^m=\frac{1}{2\alpha}\ee^{-k^2/4\alpha}.\]
+The exchange is justified because the series of absolute values converges, to $\frac1{2\alpha}\ee^{k^2/4\alpha}$.
+\end{proof}
+
+\subsection{The Fourier--Bessel norm}\label{app:norm}
+\textbf{Claim.} If $\nu\ge0$, $J_\nu(j)=0$ with $j>0$, and $k=j/R$, then $\displaystyle\int_0^RJ_\nu(kr)^2\,r\dd r=\frac{R^2}2J_{\nu+1}(j)^2$.
+\begin{proof}
+Let $y(r)=J_\nu(kr)$, so $r^2y''+ry'+(k^2r^2-\nu^2)y=0$. Multiply by $2y'$. The first two terms combine, because $\dx r(ry')^2=2(ry')(y'+ry'')=2y'(r^2y''+ry')$. The last is $(k^2r^2-\nu^2)\dx r(y^2)$. So
+\[\dx r(ry')^2+(k^2r^2-\nu^2)\dx r(y^2)=0 .\]
+Integrate over $[0,R]$, using integration by parts in the last term, where $\dx r(k^2r^2-\nu^2)=2k^2r$:
+\[\Bigl[(ry')^2\Bigr]_0^R+\Bigl[(k^2r^2-\nu^2)y^2\Bigr]_0^R-2k^2\int_0^Rr\,y^2\dd r=0 .\]
+At $r=R$, $y=J_\nu(j)=0$. At $r=0$, $ry'=0$, and $\nu^2y^2=0$ because either $\nu=0$ or $y(0)=0$. Hence $2k^2\int_0^Rry^2\dd r=R^2y'(R)^2$. By \eqref{eq:Jrec}, $y'(R)=kJ_\nu'(j)=k\bigl[\frac\nu jJ_\nu(j)-J_{\nu+1}(j)\bigr]=-kJ_{\nu+1}(j)$. Divide by $2k^2$.
+\end{proof}
+
+\section{The Fourier transform and Problem A}\label{app:fourier}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.78\textwidth]{rod}
+\caption{Problem A: a rod that starts cold, with its end held at $T_0$ from $t=0$.}\label{fig:rod}
+\end{figure}
+\subsection{From series to integral}\label{app:fseries}
+On $[0,L]$ with $X(0)=X(L)=0$, the operator $-\mathrm d^2/\mathrm dx^2$ has eigenfunctions $\sin(k_nx)$ with $k_n=n\pi/L$. Multiply $f=\sum_nb_n\sin(k_nx)$ by $\sin(k_mx)$ and integrate. By orthogonality only $n=m$ survives, and $\int_0^L\sin^2(k_mx)\dd x=L/2$, so
+\[f(x)=\sum_{n=1}^\infty b_n\sin(k_nx),\qquad b_n=\frac2L\int_0^Lf(\xi)\sin(k_n\xi)\dd\xi .\]
+The spacing of the $k_n$ is $\Delta k=\pi/L$, so $\frac2L=\frac2\pi\Delta k$. With $F_L(k)=\int_0^Lf(\xi)\sin(k\xi)\dd\xi$,
+\[f(x)=\frac2\pi\sum_{n=1}^\infty F_L(k_n)\sin(k_nx)\,\Delta k .\]
+This is a Riemann sum. As $L\to\infty$, $\Delta k\to0$, the $k_n$ fill the half-line, and $F_L\to F_s$.
+\begin{keybox}{Fourier sine transform}
+\begin{equation}\label{eq:sine}
+F_s(k)=\int_0^\infty f(x)\sin(kx)\dd x,\qquad f(x)=\frac2\pi\int_0^\infty F_s(k)\sin(kx)\dd k .
+\end{equation}
+\end{keybox}
+For the full line, start from the complex series on $[-L,L]$,
+\[f(x)=\sum_{n=-\infty}^\infty\Bigl(\frac1{2L}\int_{-L}^Lf(\xi)\ee^{-\ii k_n\xi}\dd\xi\Bigr)\ee^{\ii k_nx},\qquad k_n=\frac{n\pi}L,\qquad\frac1{2L}=\frac{\Delta k}{2\pi},\]
+and take the same limit. This gives the exponential Fourier transform
+\begin{equation}\label{eq:fourier}
+\hat f(k)=\int_{-\infty}^\infty f(x)\ee^{-\ii kx}\dd x,\qquad f(x)=\frac1{2\pi}\int_{-\infty}^\infty\hat f(k)\ee^{\ii kx}\dd k .
+\end{equation}
+This limit is a heuristic derivation. Appendix~\ref{app:general} derives the same formulas by contour integration.
+
+\subsection{The second derivative becomes multiplication}
+Let $f,f'\to0$ as $x\to\infty$. Integrate by parts twice:
+\begin{align}
+\int_0^\infty f''\sin(kx)\dd x&=\underbrace{\bigl[f'\sin(kx)\bigr]_0^\infty}_{=0}-k\int_0^\infty f'\cos(kx)\dd x\notag\\
+&=-k\bigl[f\cos(kx)\bigr]_0^\infty-k^2\int_0^\infty f\sin(kx)\dd x
+=k f(0)-k^2F_s(k).\label{eq:sinerule}
+\end{align}
+The boundary value $f(0)$ is the only other quantity that appears, which is why the sine transform suits a prescribed temperature at $x=0$.
+
+\subsection{Solving Problem A}
+Let $U(k,t)=\int_0^\infty u(x,t)\sin(kx)\dd x$. Apply \eqref{eq:sinerule} to \eqref{eq:A} with $u(0,t)=T_0$:
+\[U_t=\kappa\bigl(kT_0-k^2U\bigr),\qquad U(k,0)=0 .\]
+This is a linear ODE in $t$ for each $k$. Multiply $U_t+\kappa k^2U=\kappa kT_0$ by the integrating factor $\ee^{\kappa k^2t}$:
+\[\frac{\mathrm d}{\mathrm dt}\bigl(\ee^{\kappa k^2t}U\bigr)=\kappa kT_0\,\ee^{\kappa k^2t}\quad\Longrightarrow\quad \ee^{\kappa k^2t}U=\frac{T_0}{k}\bigl(\ee^{\kappa k^2t}-1\bigr)\quad\Longrightarrow\quad U=\frac{T_0}k\bigl(1-\ee^{-\kappa k^2t}\bigr).\]
+Invert with \eqref{eq:sine}:
+\[u(x,t)=\frac{2T_0}\pi\int_0^\infty\frac{\sin kx}k\dd k-\frac{2T_0}{\pi}\int_0^\infty\ee^{-\kappa tk^2}\frac{\sin kx}{k}\dd k .\]
+The first integral is $\pi/2$ (Appendix~\ref{app:dirichlet}). The second is $\frac\pi2\erf\bigl(x/2\sqrt{\kappa t}\bigr)$ (Appendix~\ref{app:erfint} with $a=\kappa t$). Hence
+\begin{result}[Semi-infinite rod]\label{res:A}
+$\displaystyle u(x,t)=T_0\Bigl[1-\erf\Bigl(\frac x{2\sqrt{\kappa t}}\Bigr)\Bigr]=T_0\erfc\Bigl(\frac{x}{2\sqrt{\kappa t}}\Bigr).$
+\end{result}
+\noindent\textbf{Check.} At $x=0$, $\erfc(0)=1$ gives $u=T_0$. As $t\to0$ with $x>0$, $\erfc(\infty)=0$ gives $u=0$. For the PDE, put $z=x/2\sqrt{\kappa t}$, so that $\erfc'(z)=-\frac2{\sqrt\pi}\ee^{-z^2}$, $z_t=-\frac z{2t}$ and $z_x=\frac1{2\sqrt{\kappa t}}$. Then
+\[\frac{u_t}{T_0}=\frac{z}{t\sqrt\pi}\ee^{-z^2},\qquad\frac{\kappa u_{xx}}{T_0}=\kappa\cdot\frac{4z}{\sqrt\pi}\ee^{-z^2}\cdot\frac1{4\kappa t}=\frac{z}{t\sqrt\pi}\ee^{-z^2}.\]
+
+\section{The Laplace transform: poles and branch cuts}\label{app:laplace}
+\subsection{From Fourier to Laplace}\label{app:ftol}
+Let $|f(t)|\le M\ee^{\sigma_0t}$ for $t\ge0$, and fix $\gamma>\sigma_0$. Apply \eqref{eq:fourier}, with $t$ and $\omega$ in place of $x$ and $k$, to $g(t)=f(t)\ee^{-\gamma t}$ for $t>0$ and $g(t)=0$ for $t<0$. This function decays as $t\to\infty$, and
+\[\hat g(\omega)=\int_0^\infty f(t)\ee^{-\gamma t}\ee^{-\ii\omega t}\dd t=\int_0^\infty f(t)\ee^{-(\gamma+\ii\omega)t}\dd t=F(\gamma+\ii\omega),\qquad F(s)=\int_0^\infty f(t)\ee^{-st}\dd t .\]
+Fourier inversion gives, for $t>0$,
+\[f(t)\ee^{-\gamma t}=\frac1{2\pi}\int_{-\infty}^\infty F(\gamma+\ii\omega)\ee^{\ii\omega t}\dd\omega\quad\Longrightarrow\quad f(t)=\frac1{2\pi}\int_{-\infty}^\infty F(\gamma+\ii\omega)\ee^{(\gamma+\ii\omega)t}\dd\omega .\]
+Put $s=\gamma+\ii\omega$, $\mathrm ds=\ii\dd\omega$. As $\omega$ runs over the real line, $s$ runs up the line $\Re s=\gamma$.
+\begin{keybox}{Laplace transform and Bromwich inversion}
+\begin{equation}\label{eq:laplace}
+F(s)=\int_0^\infty f(t)\ee^{-st}\dd t,\qquad f(t)=\frac1{2\pi\ii}\int_{\gamma-\ii\infty}^{\gamma+\ii\infty}F(s)\ee^{st}\dd s,\qquad\gamma>\sigma_0 .
+\end{equation}
+\end{keybox}
+The line lies to the right of every singularity of $F$. One integration by parts gives the derivative rule
+\begin{equation}\label{eq:lapder}
+\int_0^\infty f'(t)\ee^{-st}\dd t=\bigl[f\ee^{-st}\bigr]_0^\infty+s\int_0^\infty f\ee^{-st}\dd t=sF(s)-f(0).
+\end{equation}
+\paragraph{Link with the spectrum.} For $u_t=Au$, \eqref{eq:lapder} gives $sU-u(0)=AU$, so $U=(s-A)^{-1}u(0)$. The operator $(s-A)^{-1}$ is the resolvent of $A$. It is analytic in $s$ except on the spectrum of $A$, so the singularities met by the Bromwich contour lie on the spectrum of the spatial operator.
+
+\subsection{The finite rod: only poles}\label{app:finiterod}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\textwidth]{two-rods}
+\caption{The two rods solved with the Laplace transform. The temperature at $x=0$ is switched from $0$ to $T_0$ at $t=0$.}\label{fig:rods}
+\end{figure}
+Take $0<x<L$ with $u(0,t)=T_0$, $u(L,t)=0$ and $u(x,0)=0$. By \eqref{eq:lapder}, $sU=\kappa U_{xx}$. The boundary values transform to $\int_0^\infty T_0\ee^{-st}\dd t=T_0/s$ and $0$. With $q=\sqrt{s/\kappa}$,
+\[U_{xx}-q^2U=0,\qquad U(0,s)=\frac{T_0}s,\qquad U(L,s)=0 .\]
+Write the general solution as $U=A\sinh(q(L-x))+B\sinh(qx)$. At $x=L$, $B\sinh(qL)=0$, so $B=0$. At $x=0$, $A\sinh(qL)=T_0/s$. Therefore
+\begin{equation}\label{eq:Ufinite}
+U(x,s)=\frac{T_0}s\,\frac{\sinh(q(L-x))}{\sinh(qL)} .
+\end{equation}
+\paragraph{There is no branch point.} Numerator and denominator are both odd in $q$, so the ratio is even in $q$. It is a function of $q^2=s/\kappa$ and does not depend on the choice of square root. The only singularities are poles.
+\paragraph{Pole at $s=0$.} As $q\to0$, $\sinh(q(L-x))/\sinh(qL)\to(L-x)/L$. So $\Res_{s=0}U\ee^{st}=T_0(1-x/L)$.
+\paragraph{Poles at $\sinh(qL)=0$.} These are $q=q_n=\ii n\pi/L$, that is $s_n=\kappa q_n^2=-\kappa(n\pi/L)^2$ for $n=1,2,\dots$ (the values $\pm n$ give the same $s_n$). We need three pieces.
+\begin{itemize}
+\item From $q^2=s/\kappa$, $2q\dd q=\mathrm ds/\kappa$, so $\frac{\mathrm dq}{\mathrm ds}=\frac1{2\kappa q}$ and $\frac{\mathrm d}{\mathrm ds}\sinh(qL)=\frac{L\cosh(qL)}{2\kappa q}$.
+\item $\cosh(q_nL)=\cosh(\ii n\pi)=\cos(n\pi)=(-1)^n$.
+\item $\sinh(q_n(L-x))=\ii\sin\bigl(n\pi-\frac{n\pi x}L\bigr)=\ii\bigl[\sin n\pi\cos\frac{n\pi x}{L}-\cos n\pi\sin\frac{n\pi x}L\bigr]=-\ii(-1)^n\sin\frac{n\pi x}L$.
+\end{itemize}
+By CA1,
+\begin{align*}
+\Res_{s=s_n}U\ee^{st}&=\frac{T_0}{s_n}\cdot\frac{-\ii(-1)^n\sin(n\pi x/L)}{(-1)^nL/(2\kappa q_n)}\,\ee^{s_nt}
+=\frac{T_0}{s_n}\cdot\frac{-2\ii\kappa q_n}{L}\sin\Bigl(\frac{n\pi x}L\Bigr)\ee^{s_nt}\\
+&=\frac{T_0}{s_n}\cdot\frac{2\kappa n\pi}{L^2}\sin\Bigl(\frac{n\pi x}L\Bigr)\ee^{s_nt}=-\frac{2T_0}{n\pi}\sin\Bigl(\frac{n\pi x}L\Bigr)\ee^{s_nt},
+\end{align*}
+where $-\ii q_n=n\pi/L$ and then $s_n=-\kappa n^2\pi^2/L^2$ were used.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.76\textwidth]{bromwich}
+\caption{Bromwich inversion in the $s$-plane. (a) Finite rod: the line is closed to the left and picks up poles. (b) Semi-infinite rod: the contour wraps the branch cut as a keyhole.}\label{fig:brom}
+\end{figure}
+\paragraph{The large arcs vanish.} Close the line to the left with arcs on which $|qL|=(N+\frac12)\pi$, $N\ge1$. These pass between the poles. Write $qL=\alpha+\ii\beta$. From $|\sinh(\alpha+\ii\beta)|^2=\cosh^2\alpha-\cos^2\beta$ and $0\le1-x/L\le1$,
+\[\abs{\frac{\sinh(q(L-x))}{\sinh(qL)}}^2\le\frac{\cosh^2\alpha}{\cosh^2\alpha-\cos^2\beta}.\]
+If $|\alpha|\ge1$, the right side is at most $\cosh^21/(\cosh^21-1)$. If $|\alpha|<1$, then $(N+\frac12)\pi-|\beta|=\frac{\alpha^2}{(N+\frac12)\pi+|\beta|}<\frac14$, so $|\beta|$ is within $\frac14$ of a zero of the cosine, $\cos^2\beta\le\sin^2\frac14<0.07$, and the right side is below $1.08$. The ratio is bounded in both cases, so $|U|\le\text{const}/|s|\to0$ and CA2 applies. The residue theorem gives:
+\begin{result}[Finite rod]\label{res:finite}
+$\displaystyle u(x,t)=T_0\Bigl(1-\frac xL\Bigr)-\frac{2T_0}\pi\sum_{n=1}^\infty\frac1n\sin\Bigl(\frac{n\pi x}L\Bigr)\ee^{-\kappa(n\pi/L)^2t}.$
+\end{result}
+This is the separation-of-variables answer. The poles $s_n$ are the eigenvalues of $\kappa\,\mathrm d^2/\mathrm dx^2$, and each residue is one mode.
+
+\subsection{The semi-infinite rod: a branch cut}\label{app:semi}
+For Problem A the ODE is the same, with general solution $A\ee^{-qx}+B\ee^{qx}$. Take the branch with $\Re q>0$. Boundedness as $x\to\infty$ requires $B=0$, and $U(0,s)=T_0/s$ gives
+\begin{equation}\label{eq:Usemi}
+U(x,s)=\frac{T_0}s\,\ee^{-x\sqrt{s/\kappa}} .
+\end{equation}
+The exponential is not even in $\sqrt s$, so $s=0$ is a genuine branch point. Cut the plane along $s\le0$. Off the cut $\Re\sqrt s>0$, so $|U|\le T_0/|s|$ and the large arcs vanish by CA2. By Cauchy's theorem the Bromwich line can be replaced by the keyhole of Figure~\ref{fig:brom}(b): in from $-\infty$ along the lower lip, counterclockwise around a small circle, and out to $-\infty$ along the upper lip.
+\paragraph{Small circle.} On $s=\varepsilon\ee^{\ii\phi}$, $\ee^{st}$ and $\ee^{-x\sqrt{s/\kappa}}$ tend to $1$ as $\varepsilon\to0$, and $\mathrm ds/s=\ii\dd\phi$. The contribution is
+\[\frac1{2\pi\ii}\int_{-\pi}^\pi T_0\,\ii\dd\phi=T_0 .\]
+\paragraph{The two lips.} Put $s=-r$ with $r>0$. Then $\mathrm ds/s=\mathrm dr/r$. Let $\beta=x\sqrt{r/\kappa}$. On the upper lip $\sqrt s=+\ii\sqrt r$, so the exponential is $\ee^{-\ii\beta}$. On the lower lip $\sqrt s=-\ii\sqrt r$, and it is $\ee^{\ii\beta}$. The lower lip is traversed with $r$ from $\infty$ to $0$, the upper with $r$ from $0$ to $\infty$:
+\[\frac{T_0}{2\pi\ii}\Bigl[\int_\infty^0\ee^{-rt}\ee^{\ii\beta}\frac{\mathrm dr}r+\int_0^\infty\ee^{-rt}\ee^{-\ii\beta}\frac{\mathrm dr}r\Bigr]
+=\frac{T_0}{2\pi\ii}\int_0^\infty\ee^{-rt}\underbrace{\bigl(\ee^{-\ii\beta}-\ee^{\ii\beta}\bigr)}_{-2\ii\sin\beta}\frac{\mathrm dr}r
+=-\frac{T_0}\pi\int_0^\infty\ee^{-rt}\sin\beta\,\frac{\mathrm dr}r .\]
+\paragraph{Total.} Adding the circle,
+\begin{equation}\label{eq:keyhole}
+u(x,t)=T_0-\frac{T_0}\pi\int_0^\infty\ee^{-rt}\sin\Bigl(x\sqrt{\frac r\kappa}\Bigr)\frac{\mathrm dr}r .
+\end{equation}
+Substitute $r=\kappa k^2$, so $\mathrm dr/r=2\dd k/k$. By Appendix~\ref{app:erfint} with $a=\kappa t$,
+\[u=T_0-\frac{2T_0}\pi\int_0^\infty\ee^{-\kappa tk^2}\frac{\sin kx}k\dd k=T_0-T_0\erf\Bigl(\frac x{2\sqrt{\kappa t}}\Bigr)=T_0\erfc\Bigl(\frac{x}{2\sqrt{\kappa t}}\Bigr),\]
+which agrees with Result~\ref{res:A}.
+
+\subsection{Comparison}
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}lll@{}}\toprule
+ & Finite rod $[0,L]$ & Semi-infinite rod $(0,\infty)$\\\midrule
+Singularities of $U$ & Poles at $0$ and $s_n=-\kappa(n\pi/L)^2$ & Branch cut along $s\le0$\\
+Spectrum of $\kappa\,\mathrm d^2/\mathrm dx^2$ & Discrete: $-\kappa(n\pi/L)^2$ & Continuous: $-\kappa k^2$, $k\ge0$\\
+Inversion gives & A sum of residues (a series) & An integral along the cut (a transform)\\
+Special function & None needed & $\erfc$\\\bottomrule
+\end{tabular}
+\caption{The same problem on a bounded and an unbounded domain. The pole at $s=0$ comes from the constant boundary value $T_0$ and gives the steady state.}\label{tab:contrast}
+\end{table}
+Figure~\ref{fig:finiteinf} shows that the finite-rod solution approaches the semi-infinite one once $L$ is a few diffusion lengths.
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.66\textwidth]{finite-vs-infinite}
+\caption{Finite rods of length $L$ (Result~\ref{res:finite}) against the semi-infinite rod (Result~\ref{res:A}) at $\kappa t=1$.}\label{fig:finiteinf}
+\end{figure}
